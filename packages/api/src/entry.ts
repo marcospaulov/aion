@@ -11,6 +11,12 @@ export interface HealthResponse {
   service: 'aion-api';
 }
 
+export interface HealthReadinessResponse {
+  status: 'ok' | 'error';
+  service: 'aion-api';
+  database: 'up' | 'down';
+}
+
 export interface ApiErrorResponse {
   statusCode: number;
   error: string;
