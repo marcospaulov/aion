@@ -7,6 +7,10 @@
   "license": "UNLICENSED",
   "scripts": {
     "dev": "turbo run dev",
+    "docker:dev": "./scripts/docker-dev.sh",
+    "docker:rebuild": "./scripts/docker-dev.sh --rebuild",
+    "docker:down": "./scripts/docker-dev.sh --down",
+    "docker:logs": "./scripts/docker-dev.sh --logs",
     "build": "turbo run build",
     "test": "turbo run test",
     "test:e2e": "turbo run test:e2e",

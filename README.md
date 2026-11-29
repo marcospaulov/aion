@@ -59,6 +59,15 @@ pnpm dev
 
 In development, the NestJS API runs at `http://localhost:3000` and the Next.js web application runs at `http://localhost:3001`.
 
+### Docker Development (Auto-Reload)
+
+You can also run both applications in Docker with live auto-reload (bind-mounted source directories plus automatic Compose rebuilds when dependencies change):
+
+- `pnpm docker:dev` — build and start `api` and `web` containers with auto-reload (`./scripts/docker-dev.sh`)
+- `pnpm docker:rebuild` — rebuild container images from scratch (`--no-cache`) and start
+- `pnpm docker:logs` — follow container logs
+- `pnpm docker:down` — stop and remove development containers
+
 ### Workspace Commands
 
 Run all commands from the monorepo root:

@@ -8,7 +8,7 @@ async function bootstrap() {
   const env = loadEnv();
   const app = await NestFactory.create(AppModule);
   configureApp(app, env);
-  await app.listen(env.apiPort);
+  await app.listen(env.apiPort, '0.0.0.0');
 }
 
 void bootstrap();
