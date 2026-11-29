@@ -98,7 +98,7 @@ packages/
 
 ## MVP Definition of Done
 
-- [ ] Starter `links` boilerplate removed; `GET /health` operational.
+- [x] Starter `links` boilerplate removed; `GET /health` operational.
 - [ ] All 6 milestones in [tasks/README.md](tasks/README.md) completed and verified on `develop`.
 - [ ] Server-side tenant scoping and role checks enforced on every non-public endpoint.
 - [ ] Cross-tenant isolation integration suite and E2E Manager -> Teacher -> Student journey test passing.

@@ -15,14 +15,14 @@ The repository uses PNPM Workspaces and Turborepo.
 
 ```text
 .
+├── .github/workflows/ci.yml       # Lint, typecheck, test, build, and format CI
 ├── apps/
-│   ├── web/                       # Next.js application (port 3001)
-│   └── api/                       # NestJS application (port 3000, starter links boilerplate)
+│   ├── web/                       # Next.js application (port 3001, Tailwind v4, feature paths)
+│   └── api/                       # NestJS application (port 3000, shared/ & modules/ layout)
 ├── packages/
-│   ├── api/                       # Shared API starter package (@repo/api)
-│   ├── ui/                        # Shared React UI components (@repo/ui)
+│   ├── api/                       # Shared API contracts & enums (@repo/api)
+│   ├── ui/                        # Shared Tailwind + shadcn/ui components (@repo/ui)
 │   ├── eslint-config/             # Shared ESLint and Prettier configs
-│   ├── jest-config/               # Starter Jest config (pending migration to Vitest)
 │   └── typescript-config/         # Shared tsconfig presets
 ├── docs/                          # Product, architecture, MVP, and task docs
 ├── AGENTS.md
@@ -86,9 +86,9 @@ apps/web/
 
 Keep shared packages small and create them only when there is real reuse:
 
-- Replace the starter `links` code in `packages/api` (`@repo/api`) with clean shared API contracts (or evolve to `@repo/contracts`) when shared DTOs/schemas are justified across `apps/web` and `apps/api`.
-- Evolve `packages/ui` (`@repo/ui`) with Tailwind CSS and shadcn/ui components backed by shared design tokens from `DESIGN.md`.
-- Retire or replace `packages/jest-config` (`@repo/jest-config`) once the workspace migrates from Jest to Vitest (`T1.6`).
+- Replaced the starter `links` code in `packages/api` (`@repo/api`) with clean shared API contracts (which can evolve to `@repo/contracts` if broader schema sharing is needed across `apps/web` and `apps/api`).
+- Evolved `packages/ui` (`@repo/ui`) with Tailwind CSS v4 and shadcn/ui components backed by shared design tokens from `DESIGN.md`.
+- Retired `packages/jest-config` (`@repo/jest-config`) after migrating the workspace to Vitest and React Testing Library (`T1.6`).
 
 ## Frontend
 

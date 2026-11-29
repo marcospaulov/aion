@@ -11,8 +11,8 @@ For the actionable MVP scope and incremental implementation steps, see [MVP Defi
 - [x] Create Next.js web application
 - [x] Create NestJS API application
 - [x] Configure shared TypeScript and linting
-- [ ] Add environment variable examples
-- [ ] Add CI checks and basic tests
+- [x] Add environment variable examples
+- [x] Add CI checks and basic tests
 - [x] Establish branch and commit conventions
 
 ## Phase 2 — Identity and Institution

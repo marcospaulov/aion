@@ -50,6 +50,8 @@ See [TECH_STACK.md](docs/TECH_STACK.md) and [ARCHITECTURE.md](docs/ARCHITECTURE.
 
 ### Setup & Development
 
+Copy `.env.example` to `.env` (or configure `apps/api/.env` and `apps/web/.env`) and provide your PostgreSQL and Clerk credentials when ready, then run:
+
 ```bash
 pnpm install
 pnpm dev
@@ -84,4 +86,4 @@ Run all commands from the monorepo root:
 
 ## Project Status
 
-The monorepo foundation (PNPM workspace, Turborepo, Next.js and NestJS starter applications, shared ESLint/TypeScript/Jest configs, Git Flow, and Conventional Commits with Lefthook) is initialized. The project is transitioning into MVP implementation tracked in [docs/MVP.md](docs/MVP.md) and [docs/tasks/README.md](docs/tasks/README.md). Features and technical choices marked **TBD** require confirmation before implementation.
+Phase 1 (Repository Foundation / Milestone 1: clean `GET /health`, `.env.example` templates and typed config loader, NestJS modular Clean Architecture paths with global `ValidationPipe` and exception filter, Tailwind CSS v4 + shadcn/ui tokens, Next.js feature paths and typed API client, Vitest + React Testing Library, and GitHub Actions CI) is complete. The project is now ready for Phase 2 / Milestone 2 (Neon + Drizzle database and multi-tenant foundation) tracked in [docs/MVP.md](docs/MVP.md) and [docs/tasks/README.md](docs/tasks/README.md). Features and technical choices marked **TBD** require confirmation before implementation.

@@ -31,10 +31,9 @@ This file provides shared instructions for AI agents and contributors working on
 ## Testing
 
 - Add or update tests for behavior changes.
-- Use Vitest for unit and integration tests where configured.
+- Use Vitest for unit and integration tests across `apps/api` and `apps/web`.
 - Use React Testing Library for user-facing component behavior.
 - Do not claim tests passed unless they were actually executed.
-- Note: The starter template currently ships with Jest (`@repo/jest-config`) in `apps/api`; migration to Vitest and React Testing Library is planned in `docs/TECH_STACK.md` and tracked in [docs/tasks/01-foundation-and-paths.md](docs/tasks/01-foundation-and-paths.md) (`T1.6`).
 
 ## API and Domain
 
