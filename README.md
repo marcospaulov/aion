@@ -79,6 +79,12 @@ Run all commands from the monorepo root:
 - `pnpm test` — run unit/integration tests across workspaces
 - `pnpm test:e2e` — run end-to-end tests across workspaces
 - `pnpm format` — format TypeScript, TSX, and Markdown files with Prettier
+- `pnpm db:generate` — generate Drizzle SQL migrations from `apps/api` schema
+- `pnpm db:migrate` — apply Drizzle SQL migrations to `DATABASE_URL`
+- `pnpm db:seed` — run idempotent dev/test database seed script
+- `pnpm db:studio` — launch Drizzle Studio for `apps/api`
+
+Git hooks are managed with Lefthook (`lefthook.yml`): `commit-msg` validates Conventional Commits via Commitlint, and `pre-push` runs the full CI verification sequence (`lint`, `check-types`, `test`, `test:e2e`, `build`, `prettier --check .`).
 
 ## Repository Documentation
 
@@ -95,4 +101,4 @@ Run all commands from the monorepo root:
 
 ## Project Status
 
-Phase 1 (Repository Foundation / Milestone 1: clean `GET /health`, `.env.example` templates and typed config loader, NestJS modular Clean Architecture paths with global `ValidationPipe` and exception filter, Tailwind CSS v4 + shadcn/ui tokens, Next.js feature paths and typed API client, Vitest + React Testing Library, and GitHub Actions CI) is complete. The project is now ready for Phase 2 / Milestone 2 (Neon + Drizzle database and multi-tenant foundation) tracked in [docs/MVP.md](docs/MVP.md) and [docs/tasks/README.md](docs/tasks/README.md). Features and technical choices marked **TBD** require confirmation before implementation.
+Phase 1 (Repository Foundation / Milestone 1) is complete. Phase 2 (Identity and Institution) has been initialized with Milestone 2 (Drizzle ORM + `pg` database client, `institutions` / `users` / `institution_memberships` schema and initial SQL migration, tenant-scoping helpers, idempotent seed script, and `GET /health/ready` readiness check, plus `pre-push` CI verification in `lefthook.yml`) implemented on `feature/phase-2-database-and-tenancy`. Milestone 3 (Clerk authentication, `institutions` & `memberships` modules, `TenantGuard` & `RolesGuard`, and cross-tenant isolation tests) is next, tracked in [docs/MVP.md](docs/MVP.md) and [docs/tasks/README.md](docs/tasks/README.md). Features and technical choices marked **TBD** require confirmation before implementation.

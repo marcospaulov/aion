@@ -27,9 +27,9 @@ Deliver a verifiable, tenant-isolated vertical slice matching [PRODUCT.md](PRODU
 > [!NOTE]
 > The items below correspond to Open Decisions in [ROADMAP.md](ROADMAP.md). They are **proposed MVP defaults** to unblock implementation and remain open for confirmation before building each affected milestone.
 
-1. **Multi-institution membership:** Database schema supports many-to-many memberships (`institution_memberships` with unique `(institution_id, user_id)`). Web routes scope tenant context under `/[institutionSlug]/...`, allowing natural switching between institutions.
+1. **Multi-institution membership (Confirmed):** Database schema supports many-to-many memberships (`institution_memberships` with unique `(institution_id, user_id)`). Web routes scope tenant context under `/[institutionSlug]/...`, allowing natural switching between institutions.
 2. **Course vs. Class:** `Course` represents the subject or curriculum blueprint (`title`, `code`, `description`); `Class` represents a concrete cohort offering of a `Course` (`courseId`, `name`, `term`) where Teachers are assigned, Students are enrolled, and Lessons live.
-3. **Institution roles in MVP:** `MANAGER`, `TEACHER`, and `STUDENT` at the institution level. Platform Administrator capabilities are handled via seed/admin scripts rather than a dedicated web portal in MVP.
+3. **Institution roles in MVP (Confirmed):** `MANAGER`, `TEACHER`, and `STUDENT` at the institution level. Platform Administrator capabilities are handled via seed/admin scripts rather than a dedicated web portal in MVP.
 4. **Student visibility of grades and attendance:** Deferred to Phase 5 (post-MVP) alongside assessment and attendance models.
 5. **API hosting strategy:** Evaluated and finalized in Milestone 06 (`T6.4`) before production cutover.
 

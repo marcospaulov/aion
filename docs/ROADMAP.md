@@ -17,10 +17,12 @@ For the actionable MVP scope and incremental implementation steps, see [MVP Defi
 
 ## Phase 2 — Identity and Institution
 
+> **Status:** Initialized — Milestone 2 (Database & Multi-Tenant Foundation: Drizzle ORM + `pg`, core tenancy schema & initial SQL migration, tenant-scoping helpers, idempotent seed, and `GET /health/ready`) is implemented on `feature/phase-2-database-and-tenancy`. Milestone 3 (Clerk authentication, `institutions` & `memberships` modules, `TenantGuard` & `RolesGuard`, and cross-tenant integration tests) is next.
+
 - [ ] Integrate Clerk authentication
 - [ ] Create institution domain and persistence
 - [ ] Implement institution membership
-- [ ] Define institution roles
+- [x] Define institution roles
 - [ ] Enforce tenant authorization
 - [ ] Add cross-tenant isolation tests
 
@@ -57,7 +59,7 @@ For the actionable MVP scope and incremental implementation steps, see [MVP Defi
 
 ## Open Decisions
 
-- Can one user belong to multiple institutions?
+- ~~Can one user belong to multiple institutions?~~ **Confirmed:** Yes — many-to-many via `institution_memberships` with unique `(institution_id, user_id)`.
 - What is the precise distinction between Course and Class?
 - Can students view their own grades and attendance?
 - What grading scales and assessment types are required?
