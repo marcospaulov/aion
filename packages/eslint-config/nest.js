@@ -1,5 +1,5 @@
-import globals from "globals";
-import { config as baseConfig } from "./base.js";
+import globals from 'globals';
+import { config as baseConfig } from './base.js';
 
 /**
  * A custom ESLint configuration for Nest.js.
@@ -12,7 +12,6 @@ export const nestJsConfig = [
     languageOptions: {
       globals: {
         ...globals.node,
-        ...globals.jest,
       },
     },
   },
