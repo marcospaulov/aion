@@ -1,0 +1,66 @@
+# Roadmap
+
+This roadmap is an initial sequence for project development, not a committed delivery schedule.
+
+For the actionable MVP scope and incremental implementation steps, see [MVP Definition](MVP.md) and [Step-by-Step Task Backlog](tasks/README.md).
+
+## Phase 1 — Repository Foundation
+
+- [x] Initialize PNPM workspace
+- [x] Configure Turborepo
+- [x] Create Next.js web application
+- [x] Create NestJS API application
+- [x] Configure shared TypeScript and linting
+- [ ] Add environment variable examples
+- [ ] Add CI checks and basic tests
+- [x] Establish branch and commit conventions
+
+## Phase 2 — Identity and Institution
+
+- [ ] Integrate Clerk authentication
+- [ ] Create institution domain and persistence
+- [ ] Implement institution membership
+- [ ] Define institution roles
+- [ ] Enforce tenant authorization
+- [ ] Add cross-tenant isolation tests
+
+## Phase 3 — Academic Structure
+
+- [ ] Define course and class relationships
+- [ ] Implement teacher assignment
+- [ ] Implement student enrollment
+- [ ] Implement lesson organization
+- [ ] Validate the final domain model
+
+## Phase 4 — Learning Materials
+
+- [ ] Implement Markdown materials
+- [ ] Implement YouTube video materials
+- [ ] Build lesson material navigation
+- [ ] Add student access to assigned materials
+
+## Phase 5 — Academic Records
+
+- [ ] Define assessment and grading rules
+- [ ] Implement grade records
+- [ ] Define attendance sessions and statuses
+- [ ] Implement attendance management
+- [ ] Confirm student visibility rules
+
+## Phase 6 — Quality and Deployment
+
+- [ ] Complete essential unit and integration tests
+- [ ] Review accessibility and responsive behavior
+- [ ] Configure staging deployment
+- [ ] Validate hosting requirements for the API
+- [ ] Document deployment and operational procedures
+
+## Open Decisions
+
+- Can one user belong to multiple institutions?
+- What is the precise distinction between Course and Class?
+- Can students view their own grades and attendance?
+- What grading scales and assessment types are required?
+- What attendance statuses and session model are needed?
+- What is the final API hosting strategy?
+- What are the final brand and design tokens?

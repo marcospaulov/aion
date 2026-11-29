@@ -1,133 +1,87 @@
-# Turborepo starter with NestJS and Next.js
+# Aion
 
-This is a community-maintained example. If you experience a problem, please submit a pull request with a fix. GitHub Issues will be closed.
+Aion is a multi-tenant educational platform that helps educational institutions organize academic activities and provide a structured digital learning environment.
 
-## Using this example
+The platform brings institution managers, teachers, and students together to manage courses, classes, lessons, learning materials, grades, and attendance.
 
-Use Node.js 26.13.1 or newer and pnpm 12.21.0 (the version pinned in `packageManager`). Create the example, then install dependencies and start development from its root:
+## Vision
+
+Build a flexible, accessible digital learning environment that simplifies academic management while giving teachers the freedom to organize and deliver educational content.
+
+## Core Principles
+
+- **Institution-level tenancy:** Each institution is an independent tenant.
+- **Data isolation:** Users can only access data they are authorized to access within their institution.
+- **Teacher autonomy:** Teachers can organize their educational content and lesson structure.
+- **Clear permissions:** Access is based on role and institutional membership.
+- **Incremental delivery:** Start with a reliable core and expand based on validated needs.
+
+## Main Capabilities
+
+- Institution and membership management
+- User registration and role assignment
+- Course and class management
+- Lesson and learning-material organization
+- Markdown-based learning content
+- YouTube video embedding
+- Grade and attendance management
+
+## Technology Overview
+
+The planned stack is:
+
+- PNPM Workspaces and Turborepo for the monorepo
+- Next.js for the web application
+- NestJS for the API
+- PostgreSQL hosted on Neon
+- Drizzle ORM
+- Clerk for authentication
+- Tailwind CSS and shadcn/ui
+- Vitest and React Testing Library
+
+See [TECH_STACK.md](docs/TECH_STACK.md) and [ARCHITECTURE.md](docs/ARCHITECTURE.md) for details.
+
+## Getting Started
+
+### Requirements
+
+- Node.js `>=26.13.1`
+- PNPM `12.21.0`
+
+### Setup & Development
 
 ```bash
-npx create-turbo@latest -e with-nestjs
-cd with-nestjs
 pnpm install
 pnpm dev
 ```
 
-If you choose a different directory name when prompted, use that directory instead. The NestJS API runs at [localhost:3000](http://localhost:3000), and the Next.js frontend runs at [localhost:3001](http://localhost:3001). Turborepo builds shared packages before starting development tasks.
+In development, the NestJS API runs at `http://localhost:3000` and the Next.js web application runs at `http://localhost:3001`.
 
-## What's inside?
+### Workspace Commands
 
-This Turborepo includes the following packages and apps:
+Run all commands from the monorepo root:
 
-### Apps and Packages
+- `pnpm dev` — start development servers for all apps and packages
+- `pnpm build` — build all apps and packages
+- `pnpm lint` — lint all workspaces
+- `pnpm check-types` — run TypeScript type checking across workspaces
+- `pnpm test` — run unit/integration tests across workspaces
+- `pnpm test:e2e` — run end-to-end tests across workspaces
+- `pnpm format` — format TypeScript, TSX, and Markdown files with Prettier
 
-```shell
-.
-├── apps
-│   ├── api                       # NestJS app (https://nestjs.com).
-│   └── web                       # Next.js app (https://nextjs.org).
-└── packages
-    ├── @repo/api                 # Shared NestJS resources.
-    ├── @repo/eslint-config       # ESLint configurations (includes Prettier)
-    ├── @repo/jest-config         # Jest configurations
-    ├── @repo/typescript-config   # tsconfig.json files used throughout the monorepo
-    └── @repo/ui                  # Shareable React component library.
-```
+## Repository Documentation
 
-Each package and application is mostly written in [TypeScript](https://www.typescriptlang.org/).
+- [Product Definition](docs/PRODUCT.md)
+- [Domain Model](docs/DOMAIN.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Technology Stack](docs/TECH_STACK.md)
+- [Multi-Tenancy and Authorization](docs/MULTI_TENANCY.md)
+- [Roadmap](docs/ROADMAP.md)
+- [MVP Definition](docs/MVP.md)
+- [Step-by-Step Task Backlog](docs/tasks/README.md)
+- [Agent Guidelines](AGENTS.md)
+- [Design System Guidelines](DESIGN.md)
 
-### Utilities
+## Project Status
 
-This Turborepo has some additional tools already set up for you:
-
-- [TypeScript](https://www.typescriptlang.org/) for static type safety
-- [ESLint](https://eslint.org/) for code linting
-- [Prettier](https://prettier.io) for code formatting
-- [Jest](https://jestjs.io/) for testing
-
-### Commands
-
-Run these commands from the monorepo root.
-
-#### Build
-
-```bash
-# Build all apps and packages that have a `build` script.
-pnpm build
-```
-
-#### Develop
-
-```bash
-# Run development servers for all apps and packages that have a `dev` script.
-pnpm dev
-```
-
-#### Test
-
-```bash
-# Run unit tests for all apps and packages that have a `test` script.
-pnpm test
-
-# Run end-to-end tests for all apps and packages that have a `test:e2e` script.
-pnpm test:e2e
-```
-
-See `@repo/jest-config` to customize test behavior.
-
-#### Lint
-
-```bash
-# Lint all apps and packages that have a `lint` script.
-pnpm lint
-```
-
-See `@repo/eslint-config` to customize lint behavior.
-
-#### Check types
-
-```bash
-# Type-check all apps and packages that have a `check-types` script.
-pnpm check-types
-```
-
-#### Format
-
-```bash
-# Format supported TypeScript, TSX, and Markdown files.
-pnpm format
-```
-
-See `@repo/eslint-config/prettier-base` to customize formatting.
-
-### Remote Caching
-
-> [!TIP]
-> Vercel Remote Cache is free for all plans. Get started today at [vercel.com](https://vercel.com/signup?/signup?utm_source=remote-cache-sdk&utm_campaign=free_remote_cache).
-
-Turborepo can use [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching) to share cache artifacts across machines and CI.
-
-By default, Turborepo caches locally. To enable Remote Caching, create a [Vercel account](https://vercel.com/signup?utm_source=turborepo-examples), then authenticate:
-
-```bash
-pnpm turbo login
-```
-
-Next, link the repository to Remote Cache from the repository root:
-
-```bash
-pnpm turbo link
-```
-
-## Useful Links
-
-This example takes inspiration from the [with-nextjs](https://github.com/vercel/turborepo/tree/main/examples/with-nextjs) Turborepo example and the [01-cats-app](https://github.com/nestjs/nest/tree/master/sample/01-cats-app) NestJS sample.
-
-Learn more about Turborepo:
-
-- [Tasks](https://turborepo.dev/docs/crafting-your-repository/running-tasks)
-- [Caching](https://turborepo.dev/docs/crafting-your-repository/caching)
-- [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching)
-- [Filtering](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters)
-- [Configuration Options](https://turborepo.dev/docs/reference/configuration)
-- [CLI Usage](https://turborepo.dev/docs/reference/command-line-reference)
+The monorepo foundation (PNPM workspace, Turborepo, Next.js and NestJS starter applications, shared ESLint/TypeScript/Jest configs, Git Flow, and Conventional Commits with Lefthook) is initialized. The project is transitioning into MVP implementation tracked in [docs/MVP.md](docs/MVP.md) and [docs/tasks/README.md](docs/tasks/README.md). Features and technical choices marked **TBD** require confirmation before implementation.
