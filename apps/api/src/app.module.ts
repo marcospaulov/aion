@@ -1,13 +1,11 @@
 import { Module } from '@nestjs/common';
 
-import { LinksModule } from './links/links.module';
-
-import { AppService } from './app.service';
-import { AppController } from './app.controller';
+import { AppConfigModule } from './shared/config/config.module';
+import { HealthController } from './shared/http/health.controller';
 
 @Module({
-  imports: [LinksModule],
-  controllers: [AppController],
-  providers: [AppService],
+  imports: [AppConfigModule],
+  controllers: [HealthController],
+  providers: [],
 })
 export class AppModule {}

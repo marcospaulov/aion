@@ -1,4 +1,4 @@
-# With-NestJS | API
+# Aion API (NestJS)
 
 ## Getting Started
 
@@ -8,11 +8,9 @@ From the monorepo root, install dependencies with `pnpm install`, then run:
 pnpm turbo run dev --filter=api...
 ```
 
-Turborepo builds shared packages before starting the development servers and watches the shared API package for changes.
+Turborepo builds shared packages before starting the development servers and watches the shared `@repo/api` package for changes.
 
-By default, the API runs at [localhost:3000](http://localhost:3000). You can use an API client like [Insomnia](https://insomnia.rest/) or [Postman](https://www.postman.com/) to test it.
-
-You can start editing the demo APIs by modifying the [links service](./src/links/links.service.ts).
+By default, the API runs at [localhost:3000](http://localhost:3000) and exposes `GET /health` via [health.controller.ts](./src/shared/http/health.controller.ts). You can use an API client like [Insomnia](https://insomnia.rest/) or [Postman](https://www.postman.com/) to test it.
 
 To build or test only the API, run these commands from the monorepo root. Turborepo builds the required shared packages first:
 
