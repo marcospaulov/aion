@@ -5,6 +5,7 @@
     "test",
     "dist",
     "**/*spec.ts",
+    "drizzle.config.ts",
     ".prettierrc.mjs",
     "eslint.config.mjs",
     "vitest.config.ts",
@@ -12,6 +13,7 @@
     "vitest.setup.ts"
   ],
   "compilerOptions": {
+    "rootDir": "./src",
     "strictNullChecks": true
   }
 }
