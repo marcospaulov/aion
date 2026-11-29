@@ -5,6 +5,8 @@ import {
   ConflictError,
   EntityNotFoundError,
   ForbiddenAccessError,
+  ForbiddenError,
+  NotFoundError,
 } from '../domain/domain-error';
 import { GlobalHttpExceptionFilter } from './http-exception.filter';
 
@@ -46,6 +48,14 @@ describe('GlobalHttpExceptionFilter', () => {
     const conflict = createMockHost('/members');
     filter.catch(new ConflictError('Already exists'), conflict.host);
     expect(conflict.status).toHaveBeenCalledWith(409);
+
+    const aliasNotFound = createMockHost('/courses/other-tenant');
+    filter.catch(new NotFoundError('Resource not found'), aliasNotFound.host);
+    expect(aliasNotFound.status).toHaveBeenCalledWith(404);
+
+    const aliasForbidden = createMockHost('/institutions/2');
+    filter.catch(new ForbiddenError('Forbidden'), aliasForbidden.host);
+    expect(aliasForbidden.status).toHaveBeenCalledWith(403);
   });
 
   it('formats Nest HttpException responses cleanly', () => {

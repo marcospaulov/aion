@@ -40,3 +40,8 @@ export class ConflictError extends DomainError {
     super('CONFLICT', message);
   }
 }
+
+export const ValidationError = DomainValidationError;
+export const UnauthorizedError = UnauthorizedAccessError;
+export const ForbiddenError = ForbiddenAccessError;
+export const NotFoundError = EntityNotFoundError;
