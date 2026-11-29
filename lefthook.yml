@@ -2,3 +2,19 @@ commit-msg:
   commands:
     commitlint:
       run: pnpm exec commitlint --edit {1}
+
+pre-push:
+  piped: true
+  jobs:
+    - name: lint
+      run: pnpm lint
+    - name: check-types
+      run: pnpm check-types
+    - name: test
+      run: pnpm test
+    - name: test-e2e
+      run: pnpm test:e2e
+    - name: build
+      run: pnpm build
+    - name: format-check
+      run: pnpm exec prettier --check .
