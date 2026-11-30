@@ -13,6 +13,7 @@
     "test:watch": "vitest"
   },
   "dependencies": {
+    "@clerk/nextjs": "^7.10.10",
     "@repo/ui": "workspace:*",
     "lucide-react": "^1.83.0",
     "next": "16.4.6",

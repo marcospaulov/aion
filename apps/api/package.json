@@ -19,6 +19,7 @@
     "db:seed": "pnpm build && node dist/shared/database/seed.js"
   },
   "dependencies": {
+    "@clerk/backend": "^3.33.1",
     "@nestjs/common": "12.5.1",
     "@nestjs/core": "12.5.1",
     "@nestjs/platform-express": "12.5.1",
