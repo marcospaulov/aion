@@ -7,6 +7,7 @@ import { courses } from './courses';
 import { institutionMemberships } from './institution-memberships';
 import { institutions } from './institutions';
 import { lessons } from './lessons';
+import { materials } from './materials';
 import { users } from './users';
 
 export const institutionsRelations = relations(institutions, ({ many }) => ({
@@ -16,6 +17,7 @@ export const institutionsRelations = relations(institutions, ({ many }) => ({
   classTeachers: many(classTeachers),
   classEnrollments: many(classEnrollments),
   lessons: many(lessons),
+  materials: many(materials),
 }));
 
 export const usersRelations = relations(users, ({ many }) => ({
@@ -93,7 +95,7 @@ export const classEnrollmentsRelations = relations(
   }),
 );
 
-export const lessonsRelations = relations(lessons, ({ one }) => ({
+export const lessonsRelations = relations(lessons, ({ one, many }) => ({
   institution: one(institutions, {
     fields: [lessons.institutionId],
     references: [institutions.id],
@@ -101,5 +103,17 @@ export const lessonsRelations = relations(lessons, ({ one }) => ({
   classItem: one(classes, {
     fields: [lessons.classId],
     references: [classes.id],
+  }),
+  materials: many(materials),
+}));
+
+export const materialsRelations = relations(materials, ({ one }) => ({
+  institution: one(institutions, {
+    fields: [materials.institutionId],
+    references: [institutions.id],
+  }),
+  lesson: one(lessons, {
+    fields: [materials.lessonId],
+    references: [lessons.id],
   }),
 }));

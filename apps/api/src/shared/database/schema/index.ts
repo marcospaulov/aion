@@ -5,5 +5,6 @@ export * from './courses';
 export * from './institution-memberships';
 export * from './institutions';
 export * from './lessons';
+export * from './materials';
 export * from './relations';
 export * from './users';
