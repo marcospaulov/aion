@@ -28,11 +28,13 @@ For the actionable MVP scope and incremental implementation steps, see [MVP Defi
 
 ## Phase 3 — Academic Structure
 
-- [ ] Define course and class relationships
-- [ ] Implement teacher assignment
-- [ ] Implement student enrollment
-- [ ] Implement lesson organization
-- [ ] Validate the final domain model
+> **Status:** Complete (Milestone 4 implemented on `feature/phase-3-academic-structure`; SQL migration `0001_cheerful_franklin_richards.sql` ready to apply via `pnpm db:migrate`).
+
+- [x] Define course and class relationships
+- [x] Implement teacher assignment
+- [x] Implement student enrollment
+- [x] Implement lesson organization
+- [x] Validate the final domain model
 
 ## Phase 4 — Learning Materials
 
@@ -60,7 +62,7 @@ For the actionable MVP scope and incremental implementation steps, see [MVP Defi
 ## Open Decisions
 
 - ~~Can one user belong to multiple institutions?~~ **Confirmed:** Yes — many-to-many via `institution_memberships` with unique `(institution_id, user_id)`.
-- What is the precise distinction between Course and Class?
+- ~~What is the precise distinction between Course and Class?~~ **Confirmed:** `Course` is the subject/curriculum blueprint (`title`, `code`, `description`); `Class` is a concrete cohort offering of a `Course` (`courseId`, `name`, `term`) where teachers are assigned, students are enrolled, and ordered lessons live.
 - Can students view their own grades and attendance?
 - What grading scales and assessment types are required?
 - What attendance statuses and session model are needed?
