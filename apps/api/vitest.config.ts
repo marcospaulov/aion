@@ -6,7 +6,8 @@ export default defineConfig({
     globals: true,
     root: './',
     environment: 'node',
-    include: ['src/**/*.spec.ts'],
+    include: ['src/**/*.spec.ts', 'test/**/*.spec.ts'],
+    exclude: ['**/*.e2e-spec.ts'],
     setupFiles: ['./vitest.setup.ts'],
   },
   plugins: [
