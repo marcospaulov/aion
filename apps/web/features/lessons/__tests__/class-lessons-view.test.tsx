@@ -77,7 +77,9 @@ describe('ClassLessonsView', () => {
           createdAt: '2026-11-30T10:00:00.000Z',
           updatedAt: '2026-11-30T10:00:00.000Z',
         },
-      ]);
+      ])
+      .mockResolvedValueOnce([])
+      .mockResolvedValueOnce([]);
 
     render(
       <ClassLessonsView institutionSlug="alpha-academy" classId="class-1" />,

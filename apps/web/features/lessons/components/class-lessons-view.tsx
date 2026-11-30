@@ -22,11 +22,14 @@ import {
 import type {
   ClassSummary,
   LessonSummary,
+  MaterialSummary,
   UserMembershipSummary,
 } from '../../../shared/types';
 import { useAuthenticatedApi } from '../../auth/hooks/use-authenticated-api';
 import { fetchClass } from '../../classes/api/classes-api';
 import { resolveInstitutionMembership } from '../../institutions/api/institutions-api';
+import { fetchLessonMaterials } from '../../materials/api/materials-api';
+import { LessonMaterialsList } from '../../materials/components/lesson-viewer';
 import { fetchClassLessons } from '../api/lessons-api';
 import { LessonsOrganizer } from './lessons-organizer';
 
@@ -44,6 +47,10 @@ export function ClassLessonsView({
   const [classItem, setClassItem] = useState<ClassSummary | null>(null);
   const [lessons, setLessons] = useState<LessonSummary[]>([]);
   const [selectedLessonId, setSelectedLessonId] = useState<string | null>(null);
+  const [materials, setMaterials] = useState<MaterialSummary[]>([]);
+  const [materialsLoading, setMaterialsLoading] = useState(false);
+  const [materialsError, setMaterialsError] = useState<string | null>(null);
+  const [materialsReloadKey, setMaterialsReloadKey] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [reloadKey, setReloadKey] = useState(0);
@@ -123,6 +130,55 @@ export function ClassLessonsView({
     setReloadKey((prev) => prev + 1);
   }
 
+  useEffect(() => {
+    if (
+      !isLoaded ||
+      !membership ||
+      membership.role !== 'STUDENT' ||
+      !selectedLessonId
+    ) {
+      return;
+    }
+
+    const activeInstitutionId = membership.institutionId;
+    const activeLessonId = selectedLessonId;
+    let cancelled = false;
+
+    async function loadMaterials() {
+      setMaterialsLoading(true);
+      setMaterialsError(null);
+      try {
+        const rows = await fetchLessonMaterials(
+          request,
+          activeInstitutionId,
+          activeLessonId,
+        );
+        if (!cancelled) {
+          setMaterials(rows);
+          setMaterialsError(null);
+        }
+      } catch (err) {
+        if (!cancelled) {
+          setMaterials([]);
+          setMaterialsError(
+            err instanceof Error
+              ? err.message
+              : 'Failed to load learning materials',
+          );
+        }
+      } finally {
+        if (!cancelled) {
+          setMaterialsLoading(false);
+        }
+      }
+    }
+
+    void loadMaterials();
+    return () => {
+      cancelled = true;
+    };
+  }, [isLoaded, membership, request, selectedLessonId, materialsReloadKey]);
+
   if (loading) {
     return <LoadingState label="Loading class lessons..." />;
   }
@@ -188,6 +244,7 @@ export function ClassLessonsView({
       {!isStudent ? (
         <LessonsOrganizer
           institutionId={membership.institutionId}
+          institutionSlug={institutionSlug}
           classId={classId}
           canEdit={true}
         />
@@ -244,6 +301,13 @@ export function ClassLessonsView({
                   <Badge variant="outline">
                     Lesson {currentPosition + 1} of {lessons.length}
                   </Badge>
+                  <Button asChild variant="outline" size="sm">
+                    <Link
+                      href={`/${institutionSlug}/classes/${classId}/lessons/${currentLesson.id}`}
+                    >
+                      Open full lesson
+                    </Link>
+                  </Button>
                 </div>
                 <CardTitle className="pt-1 text-xl">
                   {currentLesson.title}
@@ -260,10 +324,12 @@ export function ClassLessonsView({
                   </p>
                 </div>
 
-                <div className="rounded-md border border-dashed border-border bg-secondary/20 px-4 py-4 text-sm text-muted-foreground">
-                  Learning materials (Markdown notes, YouTube videos, and
-                  external resources) will appear here in Phase 4.
-                </div>
+                <LessonMaterialsList
+                  materials={materials}
+                  loading={materialsLoading}
+                  error={materialsError}
+                  onRetry={() => setMaterialsReloadKey((prev) => prev + 1)}
+                />
 
                 <div className="flex items-center justify-between border-t border-border pt-4">
                   <Button
