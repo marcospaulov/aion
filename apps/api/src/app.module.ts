@@ -1,7 +1,9 @@
 import { Module } from '@nestjs/common';
 
+import { AttendanceModule } from './modules/attendance/attendance.module';
 import { ClassesModule } from './modules/classes/classes.module';
 import { CoursesModule } from './modules/courses/courses.module';
+import { GradesModule } from './modules/grades/grades.module';
 import { InstitutionsModule } from './modules/institutions/institutions.module';
 import { LessonsModule } from './modules/lessons/lessons.module';
 import { MaterialsModule } from './modules/materials/materials.module';
@@ -26,6 +28,8 @@ import { TenancyModule } from './shared/tenancy/tenancy.module';
     ClassesModule,
     LessonsModule,
     MaterialsModule,
+    GradesModule,
+    AttendanceModule,
   ],
   controllers: [HealthController],
   providers: [],
