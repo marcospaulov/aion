@@ -4,12 +4,25 @@ import type {
   CurrentUserProfileResponse,
   InstitutionSummary,
   UpdateInstitutionInput,
+  UserMembershipSummary,
 } from '../../../shared/types';
 
 export function fetchCurrentUserProfile(
   request: AuthenticatedApiClient['request'],
 ): Promise<CurrentUserProfileResponse> {
   return request<CurrentUserProfileResponse>('/me');
+}
+
+export async function resolveInstitutionMembership(
+  request: AuthenticatedApiClient['request'],
+  institutionSlug: string,
+): Promise<UserMembershipSummary | null> {
+  const profile = await fetchCurrentUserProfile(request);
+  return (
+    profile.memberships.find(
+      (item) => item.institutionSlug === institutionSlug,
+    ) ?? null
+  );
 }
 
 export function createInstitution(
