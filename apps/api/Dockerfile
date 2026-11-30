@@ -30,7 +30,7 @@ RUN pnpm --filter @repo/api build
 
 EXPOSE 3000
 
-CMD ["sh", "-c", "pnpm --filter @repo/api build && pnpm --filter api exec concurrently -k \"pnpm --filter @repo/api dev\" \"pnpm --filter api dev\""]
+CMD ["sh", "-c", "pnpm --filter @repo/api build && pnpm --filter api db:migrate && pnpm --filter api exec concurrently -k \"pnpm --filter @repo/api dev\" \"pnpm --filter api dev\""]
 
 FROM dev AS builder
 

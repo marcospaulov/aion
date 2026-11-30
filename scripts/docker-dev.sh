@@ -90,6 +90,7 @@ case "$MODE" in
 esac
 
 echo "Starting Aion Docker development environment with auto-reload..."
+echo "  Postgres: localhost:${POSTGRES_PORT:-5432}/${POSTGRES_DB:-aion}"
 echo "  API: http://localhost:${API_PORT:-3000}/health"
 echo "  Web: http://localhost:3001"
 echo "  Auto-reload paths: apps/api/src, apps/web/{app,features,shared,public}, packages/{api,ui}/src"

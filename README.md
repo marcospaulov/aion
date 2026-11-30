@@ -61,9 +61,9 @@ In development, the NestJS API runs at `http://localhost:3000` and the Next.js w
 
 ### Docker Development (Auto-Reload)
 
-You can also run both applications in Docker with live auto-reload (bind-mounted source directories plus automatic Compose rebuilds when dependencies change):
+You can also run PostgreSQL, the API, and the web application in Docker with live auto-reload (bind-mounted source directories, automatic Drizzle migrations on `api` startup, and automatic Compose rebuilds when dependencies change). By default `api` connects to the `postgres` Compose service (`aion_postgres_data` volume); set `DOCKER_DATABASE_URL` in `.env` if you want the container to target an external Neon database instead:
 
-- `pnpm docker:dev` — build and start `api` and `web` containers with auto-reload (`./scripts/docker-dev.sh`)
+- `pnpm docker:dev` — build and start `postgres`, `api`, and `web` containers with auto-reload (`./scripts/docker-dev.sh`)
 - `pnpm docker:rebuild` — rebuild container images from scratch (`--no-cache`) and start
 - `pnpm docker:logs` — follow container logs
 - `pnpm docker:down` — stop and remove development containers

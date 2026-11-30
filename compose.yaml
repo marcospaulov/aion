@@ -1,4 +1,26 @@
 services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    ports:
+      - '${POSTGRES_PORT:-5432}:5432'
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-aion}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-aion}
+      POSTGRES_DB: ${POSTGRES_DB:-aion}
+    volumes:
+      - aion_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        [
+          'CMD-SHELL',
+          'pg_isready -U ${POSTGRES_USER:-aion} -d ${POSTGRES_DB:-aion}',
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+
   api:
     build:
       context: .
@@ -15,9 +37,13 @@ services:
       NODE_ENV: development
       API_PORT: 3000
       WEB_ORIGIN: ${WEB_ORIGIN:-http://localhost:3001}
+      DATABASE_URL: ${DOCKER_DATABASE_URL:-postgresql://${POSTGRES_USER:-aion}:${POSTGRES_PASSWORD:-aion}@postgres:5432/${POSTGRES_DB:-aion}}
     volumes:
       - ./apps/api/src:/app/apps/api/src
       - ./packages/api/src:/app/packages/api/src
+    depends_on:
+      postgres:
+        condition: service_healthy
     develop:
       watch:
         - action: rebuild
@@ -34,12 +60,12 @@ services:
           'CMD',
           'node',
           '-e',
-          "fetch('http://127.0.0.1:3000/health').then((r) => { if (!r.ok) process.exit(1); }).catch(() => process.exit(1));",
+          "fetch('http://127.0.0.1:3000/health/ready').then((r) => { if (!r.ok) process.exit(1); }).catch(() => process.exit(1));",
         ]
       interval: 10s
       timeout: 5s
       retries: 5
-      start_period: 15s
+      start_period: 25s
 
   web:
     build:
@@ -79,3 +105,6 @@ services:
     depends_on:
       api:
         condition: service_healthy
+
+volumes:
+  aion_postgres_data:
