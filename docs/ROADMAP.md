@@ -17,14 +17,14 @@ For the actionable MVP scope and incremental implementation steps, see [MVP Defi
 
 ## Phase 2 — Identity and Institution
 
-> **Status:** Initialized — Milestone 2 (Database & Multi-Tenant Foundation: Drizzle ORM + `pg`, core tenancy schema & initial SQL migration, tenant-scoping helpers, idempotent seed, and `GET /health/ready`) is implemented on `feature/phase-2-database-and-tenancy`. Milestone 3 (Clerk authentication, `institutions` & `memberships` modules, `TenantGuard` & `RolesGuard`, and cross-tenant integration tests) is next.
+> **Status:** Complete (Milestone 2 & Milestone 3 implemented on `feature/phase-2-database-and-tenancy`; live `pnpm db:migrate` and `pnpm db:seed` ready to run against a reachable `DATABASE_URL`).
 
-- [ ] Integrate Clerk authentication
-- [ ] Create institution domain and persistence
-- [ ] Implement institution membership
+- [x] Integrate Clerk authentication
+- [x] Create institution domain and persistence
+- [x] Implement institution membership
 - [x] Define institution roles
-- [ ] Enforce tenant authorization
-- [ ] Add cross-tenant isolation tests
+- [x] Enforce tenant authorization
+- [x] Add cross-tenant isolation tests
 
 ## Phase 3 — Academic Structure
 
