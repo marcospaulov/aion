@@ -30,8 +30,8 @@ Deliver a verifiable, tenant-isolated vertical slice matching [PRODUCT.md](PRODU
 1. **Multi-institution membership (Confirmed):** Database schema supports many-to-many memberships (`institution_memberships` with unique `(institution_id, user_id)`). Web routes scope tenant context under `/[institutionSlug]/...`, allowing natural switching between institutions.
 2. **Course vs. Class (Confirmed):** `Course` represents the subject or curriculum blueprint (`title`, `code`, `description`); `Class` represents a concrete cohort offering of a `Course` (`courseId`, `name`, `term`) where Teachers are assigned, Students are enrolled, and Lessons live. `MANAGER` owns Courses/Classes CRUD and teacher assignments; `TEACHER` reads institution Courses, views assigned Classes, and manages student enrollments and Lessons within assigned Classes.
 3. **Institution roles in MVP (Confirmed):** `MANAGER`, `TEACHER`, and `STUDENT` at the institution level. Platform Administrator capabilities are handled via seed/admin scripts rather than a dedicated web portal in MVP.
-4. **Student visibility of grades and attendance:** Deferred to Phase 5 (post-MVP) alongside assessment and attendance models.
-5. **API hosting strategy:** Evaluated and finalized in Milestone 06 (`T6.4`) before production cutover.
+4. **Student visibility of grades and attendance (Confirmed):** Implemented in Phase 5 — students have read-only access to their own grades (for published assessments) and attendance records within enrolled classes.
+5. **API hosting strategy (Confirmed):** Evaluated and finalized in Milestone 06 (`T6.3`–`T6.4`) — persistent Docker container host (Render blueprint via `render.yaml`, portable to Railway/Fly.io) for `apps/api` and Vercel for `apps/web`, documented in [DEPLOYMENT.md](DEPLOYMENT.md).
 
 ## Target Repository Paths for MVP
 
@@ -99,8 +99,8 @@ packages/
 ## MVP Definition of Done
 
 - [x] Starter `links` boilerplate removed; `GET /health` operational.
-- [ ] All 6 milestones in [tasks/README.md](tasks/README.md) completed and verified on `develop`.
-- [ ] Server-side tenant scoping and role checks enforced on every non-public endpoint.
-- [ ] Cross-tenant isolation integration suite and E2E Manager -> Teacher -> Student journey test passing.
-- [ ] Web UI complies with [../DESIGN.md](../DESIGN.md) accessibility, validation, and responsive guidelines.
-- [ ] CI (`pnpm lint`, `pnpm check-types`, `pnpm test`, `pnpm build`) green and staging deployment documented.
+- [x] All 6 milestones in [tasks/README.md](tasks/README.md) implemented and verified locally (ready for merge to `develop` and `release/0.1.0`).
+- [x] Server-side tenant scoping and role checks enforced on every non-public endpoint.
+- [x] Cross-tenant isolation integration suite and E2E Manager -> Teacher -> Student journey test passing.
+- [x] Web UI complies with [../DESIGN.md](../DESIGN.md) accessibility, validation, and responsive guidelines.
+- [x] CI (`pnpm lint`, `pnpm check-types`, `pnpm test`, `pnpm test:e2e`, `pnpm build`) green and staging deployment documented in [DEPLOYMENT.md](DEPLOYMENT.md).

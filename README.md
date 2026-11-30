@@ -93,6 +93,7 @@ Git hooks are managed with Lefthook (`lefthook.yml`): `commit-msg` validates Con
 - [Architecture](docs/ARCHITECTURE.md)
 - [Technology Stack](docs/TECH_STACK.md)
 - [Multi-Tenancy and Authorization](docs/MULTI_TENANCY.md)
+- [Deployment and Operations](docs/DEPLOYMENT.md)
 - [Roadmap](docs/ROADMAP.md)
 - [MVP Definition](docs/MVP.md)
 - [Step-by-Step Task Backlog](docs/tasks/README.md)
@@ -101,4 +102,4 @@ Git hooks are managed with Lefthook (`lefthook.yml`): `commit-msg` validates Con
 
 ## Project Status
 
-Phase 1 (Repository Foundation / Milestone 1), Phase 2 (Identity and Institution / Milestones 2 & 3), Phase 3 (Academic Structure / Milestone 4), Phase 4 (Learning Materials / Milestone 5), and Phase 5 (Academic Records: `assessments`, `grades`, `attendance_sessions`, and `attendance_records` schemas + migration `0003`, tenant-scoped NestJS `grades` and `attendance` modules with RBAC and cross-tenant isolation tests, Teacher/Manager gradebook & roll-call UI, Student read-only personal grades & attendance views, and RTL test suites) are implemented on `feature/phase-5-academic-records`. Live `pnpm db:migrate` and `pnpm db:seed` await a reachable PostgreSQL `DATABASE_URL` (or `pnpm docker:dev`). The project is ready for Phase 6 / Milestone 6 (MVP Polish, Verification & Release), tracked in [docs/ROADMAP.md](docs/ROADMAP.md), [docs/MVP.md](docs/MVP.md), and [docs/tasks/README.md](docs/tasks/README.md). Features and technical choices marked **TBD** require confirmation before implementation.
+All six roadmap phases — Phase 1 (Repository Foundation), Phase 2 (Identity & Institution), Phase 3 (Academic Structure), Phase 4 (Learning Materials), Phase 5 (Academic Records: Assessments, Grades & Attendance), and Phase 6 (Quality & Deployment: accessibility/responsive audit, end-to-end Manager -> Teacher -> Student + cross-tenant isolation smoke suite, Render Docker API blueprint + GitHub Actions staging migration/deploy workflow, and [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) runbook) — are implemented and verified. The repository is ready for merging into `develop`, provisioning external staging secrets (Neon, Clerk, Render, Vercel), and cutting `release/0.1.0`.

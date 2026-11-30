@@ -57,11 +57,13 @@ For the actionable MVP scope and incremental implementation steps, see [MVP Defi
 
 ## Phase 6 — Quality and Deployment
 
-- [ ] Complete essential unit and integration tests
-- [ ] Review accessibility and responsive behavior
-- [ ] Configure staging deployment
-- [ ] Validate hosting requirements for the API
-- [ ] Document deployment and operational procedures
+> **Status:** Complete (Milestone 6 implemented on `feature/phase-6-quality-and-deployment`; UI accessibility & responsive audit completed, full Manager -> Teacher -> Student E2E journey smoke suite added, persistent Docker API hosting validated via `render.yaml` + `.github/workflows/staging-deploy.yml`, and operational runbooks documented in [DEPLOYMENT.md](DEPLOYMENT.md). Live staging deploy awaits external Neon/Clerk/Render/Vercel secrets).
+
+- [x] Complete essential unit and integration tests
+- [x] Review accessibility and responsive behavior
+- [x] Configure staging deployment
+- [x] Validate hosting requirements for the API
+- [x] Document deployment and operational procedures
 
 ## Open Decisions
 
@@ -70,5 +72,5 @@ For the actionable MVP scope and incremental implementation steps, see [MVP Defi
 - ~~Can students view their own grades and attendance?~~ **Confirmed:** Yes — students have read-only access to their own grades (for published assessments) and attendance records within enrolled classes (`GET /classes/:classId/grades/me` and `GET /classes/:classId/attendance/me`).
 - ~~What grading scales and assessment types are required?~~ **Confirmed:** Class assessments with numeric points (`0`–`maxScore`), optional weight (default `1`), and types (`EXAM`, `ASSIGNMENT`, `QUIZ`, `PROJECT`, `PARTICIPATION`), with one grade record per enrolled student per assessment and weighted average percentage calculation.
 - ~~What attendance statuses and session model are needed?~~ **Confirmed:** Standalone class attendance sessions (`sessionDate`, `title`, optional `lessonId`, optional `notes`) with statuses `PRESENT`, `ABSENT`, `LATE`, and `EXCUSED`.
-- What is the final API hosting strategy?
+- ~~What is the final API hosting strategy?~~ **Confirmed:** Persistent Node.js Docker container (`apps/api/Dockerfile`, `runner` stage) on Render (`render.yaml`, portable to Railway/Fly.io) paired with Neon pooled PostgreSQL, while `apps/web` deploys to Vercel (documented in [DEPLOYMENT.md](DEPLOYMENT.md)).
 - What are the final brand and design tokens?
