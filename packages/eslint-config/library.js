@@ -1,5 +1,5 @@
-import globals from "globals";
-import { config as baseConfig } from "./base.js";
+import globals from 'globals';
+import { config as baseConfig } from './base.js';
 
 /**
  * A custom ESLint configuration for Node.js libraries.
@@ -14,13 +14,13 @@ export const libraryConfig = [
         ...globals.node,
       },
       parserOptions: {
-        ecmaVersion: "latest",
-        sourceType: "module",
+        ecmaVersion: 'latest',
+        sourceType: 'module',
       },
     },
   },
   {
-    ignores: [".*.js", "node_modules/", "dist/"],
+    ignores: ['.*.js', 'node_modules/', 'dist/'],
   },
 ];
 

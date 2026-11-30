@@ -1,8 +1,8 @@
-import babelParser from "@babel/eslint-parser";
-import js from "@eslint/js";
-import eslintConfigPrettier from "eslint-config-prettier";
-import turboPlugin from "eslint-plugin-turbo";
-import onlyWarn from "eslint-plugin-only-warn";
+import babelParser from '@babel/eslint-parser';
+import js from '@eslint/js';
+import eslintConfigPrettier from 'eslint-config-prettier';
+import turboPlugin from 'eslint-plugin-turbo';
+import onlyWarn from 'eslint-plugin-only-warn';
 
 /**
  * A shared ESLint configuration for the repository.
@@ -13,24 +13,24 @@ export const config = [
   js.configs.recommended,
   eslintConfigPrettier,
   {
-    files: ["**/*.{ts,tsx}"],
+    files: ['**/*.{ts,tsx}'],
     languageOptions: {
       parser: babelParser,
       parserOptions: {
-        sourceType: "module",
+        sourceType: 'module',
         requireConfigFile: false,
         babelOptions: {
           babelrc: false,
           configFile: false,
           parserOpts: {
-            plugins: ["typescript", "jsx", "decorators-legacy"],
+            plugins: ['typescript', 'jsx', 'decorators-legacy'],
           },
         },
       },
     },
     rules: {
-      "no-undef": "off",
-      "no-unused-vars": "off",
+      'no-undef': 'off',
+      'no-unused-vars': 'off',
     },
   },
   {
@@ -38,7 +38,7 @@ export const config = [
       turbo: turboPlugin,
     },
     rules: {
-      "turbo/no-undeclared-env-vars": "warn",
+      'turbo/no-undeclared-env-vars': 'warn',
     },
   },
   {
@@ -47,6 +47,6 @@ export const config = [
     },
   },
   {
-    ignores: ["dist/**"],
+    ignores: ['dist/**'],
   },
 ];

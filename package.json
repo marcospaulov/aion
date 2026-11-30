@@ -1,19 +1,27 @@
 {
   "name": "aion",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "private": true,
   "description": "",
   "author": "",
   "license": "UNLICENSED",
   "scripts": {
     "dev": "turbo run dev",
+    "docker:dev": "./scripts/docker-dev.sh",
+    "docker:rebuild": "./scripts/docker-dev.sh --rebuild",
+    "docker:down": "./scripts/docker-dev.sh --down",
+    "docker:logs": "./scripts/docker-dev.sh --logs",
     "build": "turbo run build",
     "test": "turbo run test",
     "test:e2e": "turbo run test:e2e",
     "lint": "turbo run lint",
     "check-types": "turbo run check-types",
     "format": "prettier --write \"**/*.{ts,tsx,md}\"",
-    "prepare": "lefthook install"
+    "db:generate": "pnpm --filter api db:generate",
+    "db:migrate": "pnpm --filter api db:migrate",
+    "db:studio": "pnpm --filter api db:studio",
+    "db:seed": "pnpm --filter api db:seed",
+    "prepare": "node -e \"const fs=require('fs'),cp=require('child_process'); if(!process.env.CI && fs.existsSync('.git') && cp.spawnSync('git',['--version']).status===0){ process.exit(cp.spawnSync('lefthook',['install'],{stdio:'inherit',shell:true}).status ?? 1); }\""
   },
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",

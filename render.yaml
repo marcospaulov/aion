@@ -1,0 +1,23 @@
+# Render Blueprint for Aion API (staging / production container deployment)
+# Reference: docs/DEPLOYMENT.md
+
+services:
+  - type: web
+    name: aion-api-staging
+    runtime: docker
+    dockerfilePath: ./apps/api/Dockerfile
+    dockerContext: .
+    dockerCommand: node apps/api/dist/main.js
+    plan: free
+    region: oregon
+    branch: develop
+    healthCheckPath: /health/ready
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: WEB_ORIGIN
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: CLERK_SECRET_KEY
+        sync: false
