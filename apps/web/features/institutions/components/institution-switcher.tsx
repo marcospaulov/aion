@@ -184,6 +184,9 @@ export function InstitutionSwitcher() {
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Alpha Academy"
                     aria-invalid={fieldError ? 'true' : undefined}
+                    aria-describedby={
+                      fieldError ? 'institution-name-error' : undefined
+                    }
                   />
                 </div>
                 <div className="space-y-2">
@@ -197,7 +200,11 @@ export function InstitutionSwitcher() {
                   />
                 </div>
                 {fieldError ? (
-                  <p role="alert" className="text-sm text-destructive">
+                  <p
+                    id="institution-name-error"
+                    role="alert"
+                    className="text-sm text-destructive"
+                  >
                     {fieldError}
                   </p>
                 ) : null}

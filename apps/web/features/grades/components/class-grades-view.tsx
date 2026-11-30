@@ -548,12 +548,24 @@ export function ClassGradesView({
                   <table className="w-full text-left text-sm">
                     <thead className="border-b border-border text-xs uppercase text-muted-foreground">
                       <tr>
-                        <th className="py-2 pr-4">Assessment</th>
-                        <th className="py-2 pr-4">Type</th>
-                        <th className="py-2 pr-4">Due Date</th>
-                        <th className="py-2 pr-4">Weight</th>
-                        <th className="py-2 pr-4">Score</th>
-                        <th className="py-2">Feedback</th>
+                        <th scope="col" className="py-2 pr-4">
+                          Assessment
+                        </th>
+                        <th scope="col" className="py-2 pr-4">
+                          Type
+                        </th>
+                        <th scope="col" className="py-2 pr-4">
+                          Due Date
+                        </th>
+                        <th scope="col" className="py-2 pr-4">
+                          Weight
+                        </th>
+                        <th scope="col" className="py-2 pr-4">
+                          Score
+                        </th>
+                        <th scope="col" className="py-2">
+                          Feedback
+                        </th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-border">

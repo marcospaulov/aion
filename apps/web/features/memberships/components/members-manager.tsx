@@ -269,6 +269,10 @@ export function MembersManager({
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="teacher@alpha.edu"
+                      aria-invalid={formError ? 'true' : undefined}
+                      aria-describedby={
+                        formError ? 'member-form-error' : undefined
+                      }
                     />
                   </div>
                   <div className="space-y-2">
@@ -300,7 +304,11 @@ export function MembersManager({
                     </select>
                   </div>
                   {formError ? (
-                    <p role="alert" className="text-sm text-destructive">
+                    <p
+                      id="member-form-error"
+                      role="alert"
+                      className="text-sm text-destructive"
+                    >
                       {formError}
                     </p>
                   ) : null}

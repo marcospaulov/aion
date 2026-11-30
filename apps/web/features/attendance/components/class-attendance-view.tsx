@@ -526,10 +526,18 @@ export function ClassAttendanceView({
                   <table className="w-full text-left text-sm">
                     <thead className="border-b border-border text-xs uppercase text-muted-foreground">
                       <tr>
-                        <th className="py-2 pr-4">Date</th>
-                        <th className="py-2 pr-4">Session</th>
-                        <th className="py-2 pr-4">Status</th>
-                        <th className="py-2">Notes</th>
+                        <th scope="col" className="py-2 pr-4">
+                          Date
+                        </th>
+                        <th scope="col" className="py-2 pr-4">
+                          Session
+                        </th>
+                        <th scope="col" className="py-2 pr-4">
+                          Status
+                        </th>
+                        <th scope="col" className="py-2">
+                          Notes
+                        </th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-border">

@@ -69,10 +69,11 @@ export function WorkspaceNav({ institutionSlug }: { institutionSlug: string }) {
           <Link
             key={item.href}
             href={item.href}
+            aria-current={active ? 'page' : undefined}
             className={
               active
-                ? 'rounded-sm font-medium text-foreground'
-                : 'rounded-sm hover:text-foreground'
+                ? 'rounded-sm font-medium text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background'
+                : 'rounded-sm hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background'
             }
           >
             {item.label}

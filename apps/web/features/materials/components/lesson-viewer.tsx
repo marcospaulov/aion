@@ -310,8 +310,8 @@ export function LessonViewer({
                         aria-current={isCurrent ? 'page' : undefined}
                         className={
                           isCurrent
-                            ? 'flex w-full items-center gap-2 rounded-md bg-secondary px-3 py-2 text-sm font-medium text-foreground'
-                            : 'flex w-full items-center gap-2 rounded-md px-3 py-2 text-sm text-muted-foreground hover:bg-secondary/50 hover:text-foreground'
+                            ? 'flex w-full items-center gap-2 rounded-md bg-secondary px-3 py-2 text-sm font-medium text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background'
+                            : 'flex w-full items-center gap-2 rounded-md px-3 py-2 text-sm text-muted-foreground hover:bg-secondary/50 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background'
                         }
                       >
                         <span className="text-xs font-semibold">
