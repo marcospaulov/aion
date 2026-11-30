@@ -56,7 +56,7 @@ export function parseEnv(raw: Record<string, string | undefined>): AppEnv {
 
   let apiPort = TEST_DEFAULTS.apiPort;
   try {
-    apiPort = parsePort(raw.API_PORT, TEST_DEFAULTS.apiPort);
+    apiPort = parsePort(raw.API_PORT ?? raw.PORT, TEST_DEFAULTS.apiPort);
   } catch (error) {
     errors.push(error instanceof Error ? error.message : 'API_PORT is invalid');
   }

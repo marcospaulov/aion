@@ -51,6 +51,18 @@ describe('parseEnv', () => {
     );
   });
 
+  it('falls back to platform PORT when API_PORT is not set', () => {
+    const env = parseEnv({
+      NODE_ENV: 'production',
+      PORT: '10000',
+      WEB_ORIGIN: 'https://staging.aion.example',
+      DATABASE_URL: 'postgresql://user:pass@ep-demo.neon.tech/aion',
+      CLERK_SECRET_KEY: 'sk_test_123',
+    });
+
+    expect(env.apiPort).toBe(10000);
+  });
+
   it('rejects unknown NODE_ENV values', () => {
     expect(() => parseEnv({ NODE_ENV: 'staging' })).toThrowError(
       /Invalid NODE_ENV/,
