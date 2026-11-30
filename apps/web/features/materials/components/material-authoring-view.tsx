@@ -306,8 +306,7 @@ export function MaterialAuthoringView({
       resetForm();
     } catch (err) {
       setFieldErrors({
-        submit:
-          err instanceof Error ? err.message : 'Failed to save material.',
+        submit: err instanceof Error ? err.message : 'Failed to save material.',
       });
     } finally {
       setSubmitting(false);
@@ -360,11 +359,7 @@ export function MaterialAuthoringView({
     setActionError(null);
     setFeedback(null);
     try {
-      await deleteMaterial(
-        request,
-        membership.institutionId,
-        pendingDelete.id,
-      );
+      await deleteMaterial(request, membership.institutionId, pendingDelete.id);
       setMaterials((prev) =>
         prev
           .filter((item) => item.id !== pendingDelete.id)
@@ -566,7 +561,9 @@ export function MaterialAuthoringView({
                       rows={7}
                       value={contentMarkdown}
                       onChange={(e) => setContentMarkdown(e.target.value)}
-                      placeholder={'# Key Concepts\n\n- First takeaway\n- Second takeaway'}
+                      placeholder={
+                        '# Key Concepts\n\n- First takeaway\n- Second takeaway'
+                      }
                       aria-invalid={Boolean(fieldErrors.contentMarkdown)}
                       aria-describedby={
                         fieldErrors.contentMarkdown
@@ -783,7 +780,8 @@ export function MaterialAuthoringView({
                       </div>
                     </div>
 
-                    {material.type === 'MARKDOWN' && material.contentMarkdown ? (
+                    {material.type === 'MARKDOWN' &&
+                    material.contentMarkdown ? (
                       <div className="rounded-md bg-secondary/20 p-3">
                         <MarkdownViewer content={material.contentMarkdown} />
                       </div>

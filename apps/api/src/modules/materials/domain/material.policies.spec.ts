@@ -42,9 +42,9 @@ describe('material.policies', () => {
 
   describe('validateExternalLinkUrl', () => {
     it('accepts valid https:// URLs', () => {
-      expect(validateExternalLinkUrl('https://developer.mozilla.org/en-US/')).toBe(
-        'https://developer.mozilla.org/en-US/',
-      );
+      expect(
+        validateExternalLinkUrl('https://developer.mozilla.org/en-US/'),
+      ).toBe('https://developer.mozilla.org/en-US/');
     });
 
     it.each([

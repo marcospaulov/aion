@@ -23,9 +23,7 @@ const LESSON_DRAFT = '55555555-5555-4555-8555-555555555555';
 const MAT_1 = '66666666-6666-4666-8666-666666666666';
 const MAT_2 = '77777777-7777-4777-8777-777777777777';
 
-function createTenant(
-  overrides: Partial<TenantContext> = {},
-): TenantContext {
+function createTenant(overrides: Partial<TenantContext> = {}): TenantContext {
   return {
     institutionId: INST_A,
     membershipId: 'mem-1',
@@ -50,7 +48,9 @@ function createLesson(overrides: Partial<LessonRecord> = {}): LessonRecord {
   };
 }
 
-function createMaterial(overrides: Partial<MaterialRecord> = {}): MaterialRecord {
+function createMaterial(
+  overrides: Partial<MaterialRecord> = {},
+): MaterialRecord {
   return {
     id: MAT_1,
     institutionId: INST_A,

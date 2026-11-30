@@ -8,7 +8,9 @@ const YOUTUBE_HOSTS = new Set([
   'youtube-nocookie.com',
 ]);
 
-export function isValidYoutubeVideoId(videoId: string | null | undefined): videoId is string {
+export function isValidYoutubeVideoId(
+  videoId: string | null | undefined,
+): videoId is string {
   return typeof videoId === 'string' && YOUTUBE_VIDEO_ID_PATTERN.test(videoId);
 }
 
@@ -52,7 +54,9 @@ export function extractYoutubeVideoIdFromUrl(rawUrl: string): string | null {
   return isValidYoutubeVideoId(candidateId) ? candidateId : null;
 }
 
-export function isSafeHttpsUrl(rawUrl: string | null | undefined): rawUrl is string {
+export function isSafeHttpsUrl(
+  rawUrl: string | null | undefined,
+): rawUrl is string {
   if (!rawUrl) {
     return false;
   }

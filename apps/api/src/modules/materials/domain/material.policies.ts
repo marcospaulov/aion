@@ -90,7 +90,9 @@ export function validateExternalLinkUrl(rawUrl: string): string {
   }
 
   if (!parsed.hostname) {
-    throw new DomainValidationError('External link URL must include a hostname');
+    throw new DomainValidationError(
+      'External link URL must include a hostname',
+    );
   }
 
   return parsed.toString();
@@ -111,7 +113,10 @@ export function validateMaterialCreatePayload(
 
   switch (input.type) {
     case 'MARKDOWN': {
-      if (hasProvidedValue(input.externalUrl) || hasProvidedValue(input.youtubeUrl)) {
+      if (
+        hasProvidedValue(input.externalUrl) ||
+        hasProvidedValue(input.youtubeUrl)
+      ) {
         throw new DomainValidationError(
           'MARKDOWN materials cannot include externalUrl or youtubeUrl',
         );
@@ -200,7 +205,8 @@ export function validateMaterialUpdatePayload(
       : undefined;
 
   const targetType = input.type ?? existing.type;
-  const isTypeChanging = input.type !== undefined && input.type !== existing.type;
+  const isTypeChanging =
+    input.type !== undefined && input.type !== existing.type;
 
   if (isTypeChanging) {
     const validated = validateMaterialCreatePayload({
@@ -240,7 +246,9 @@ export function validateMaterialUpdatePayload(
 
       return {
         ...(nextTitle !== undefined ? { title: nextTitle } : {}),
-        ...(nextMarkdown !== undefined ? { contentMarkdown: nextMarkdown } : {}),
+        ...(nextMarkdown !== undefined
+          ? { contentMarkdown: nextMarkdown }
+          : {}),
       };
     }
 

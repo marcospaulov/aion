@@ -3,7 +3,10 @@ import type { MaterialType } from '@repo/api';
 import { asc, eq, max } from 'drizzle-orm';
 
 import { DatabaseService } from '../../../shared/database/database.service';
-import { materials, type MaterialRecord } from '../../../shared/database/schema';
+import {
+  materials,
+  type MaterialRecord,
+} from '../../../shared/database/schema';
 import { andInstitutionScope } from '../../../shared/tenancy/tenant-scope';
 import type { MaterialsRepositoryPort } from '../domain/materials.repository.port';
 
