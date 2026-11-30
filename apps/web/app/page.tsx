@@ -18,7 +18,7 @@ export default function Home() {
         <CardHeader className="items-center text-center">
           <BrandLogo size={64} priority className="mb-2" />
           <Badge variant="info" className="mb-2">
-            Foundation Ready
+            Identity & Tenancy Ready
           </Badge>
           <CardTitle className="text-2xl">Aion Learning Platform</CardTitle>
           <CardDescription>
@@ -31,7 +31,10 @@ export default function Home() {
             <Link href="/sign-in">Sign in</Link>
           </Button>
           <Button asChild variant="outline">
-            <Link href="/demo/dashboard">Open Demo Workspace</Link>
+            <Link href="/sign-up">Create account</Link>
+          </Button>
+          <Button asChild variant="secondary">
+            <Link href="/institutions">Open Institutions</Link>
           </Button>
         </CardContent>
       </Card>

@@ -127,3 +127,31 @@ export async function apiFetch<TResponse>(
 
   return JSON.parse(text) as TResponse;
 }
+
+export interface AuthenticatedApiClient {
+  request<TResponse>(
+    path: string,
+    options?: Omit<ApiFetchOptions, 'token'>,
+  ): Promise<TResponse>;
+}
+
+export function createAuthenticatedApiClient(config: {
+  getToken: () => Promise<string | null>;
+  institutionId?: string;
+  baseUrl?: string;
+}): AuthenticatedApiClient {
+  return {
+    async request<TResponse>(
+      path: string,
+      options: Omit<ApiFetchOptions, 'token'> = {},
+    ): Promise<TResponse> {
+      const token = await config.getToken();
+      return apiFetch<TResponse>(path, {
+        ...options,
+        token: token ?? undefined,
+        institutionId: options.institutionId ?? config.institutionId,
+        baseUrl: options.baseUrl ?? config.baseUrl,
+      });
+    },
+  };
+}

@@ -1,7 +1,8 @@
+import { Badge } from '@repo/ui/badge';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { Badge } from '@repo/ui/badge';
 
+import { AuthUserButton } from '../../../features/auth/components/auth-user-button';
 import { BrandLogo } from '../../../shared/components/brand-logo';
 
 export default async function InstitutionLayout({
@@ -27,17 +28,32 @@ export default async function InstitutionLayout({
             </Link>
             <Badge variant="secondary">{institutionSlug}</Badge>
           </div>
-          <nav
-            aria-label="Workspace navigation"
-            className="flex items-center gap-4 text-sm text-muted-foreground"
-          >
-            <Link
-              href={`/${institutionSlug}/dashboard`}
-              className="rounded-sm hover:text-foreground"
+          <div className="flex items-center gap-4">
+            <nav
+              aria-label="Workspace navigation"
+              className="flex items-center gap-4 text-sm text-muted-foreground"
             >
-              Dashboard
-            </Link>
-          </nav>
+              <Link
+                href={`/${institutionSlug}/dashboard`}
+                className="rounded-sm hover:text-foreground"
+              >
+                Dashboard
+              </Link>
+              <Link
+                href={`/${institutionSlug}/members`}
+                className="rounded-sm hover:text-foreground"
+              >
+                Members
+              </Link>
+              <Link
+                href="/institutions"
+                className="rounded-sm hover:text-foreground"
+              >
+                Institutions
+              </Link>
+            </nav>
+            <AuthUserButton />
+          </div>
         </div>
       </header>
       <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">{children}</main>
