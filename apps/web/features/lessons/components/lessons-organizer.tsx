@@ -20,10 +20,12 @@ import {
   BookOpen,
   CheckCircle2,
   EyeOff,
+  FileText,
   Pencil,
   Plus,
   Trash2,
 } from 'lucide-react';
+import Link from 'next/link';
 import { useEffect, useState, type FormEvent } from 'react';
 
 import {
@@ -43,10 +45,12 @@ import {
 
 export function LessonsOrganizer({
   institutionId,
+  institutionSlug,
   classId,
   canEdit,
 }: {
   institutionId: string;
+  institutionSlug?: string;
   classId: string;
   canEdit: boolean;
 }) {
@@ -465,6 +469,19 @@ export function LessonsOrganizer({
                     >
                       <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
                     </Button>
+                    {institutionSlug ? (
+                      <Button asChild variant="outline" size="sm">
+                        <Link
+                          href={`/${institutionSlug}/classes/${classId}/lessons/${lesson.id}/edit`}
+                        >
+                          <FileText
+                            className="mr-1 h-3.5 w-3.5"
+                            aria-hidden="true"
+                          />
+                          Materials
+                        </Link>
+                      </Button>
+                    ) : null}
                     <Button
                       type="button"
                       variant="outline"
