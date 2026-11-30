@@ -17,7 +17,7 @@ COPY packages/eslint-config/package.json ./packages/eslint-config/package.json
 COPY packages/typescript-config/package.json ./packages/typescript-config/package.json
 COPY packages/ui/package.json ./packages/ui/package.json
 
-RUN pnpm install --frozen-lockfile --filter api...
+RUN CI=true pnpm install --frozen-lockfile --filter api...
 
 FROM deps AS dev
 

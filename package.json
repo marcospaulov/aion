@@ -21,7 +21,7 @@
     "db:migrate": "pnpm --filter api db:migrate",
     "db:studio": "pnpm --filter api db:studio",
     "db:seed": "pnpm --filter api db:seed",
-    "prepare": "lefthook install"
+    "prepare": "node -e \"const fs=require('fs'),cp=require('child_process'); if(!process.env.CI && fs.existsSync('.git') && cp.spawnSync('git',['--version']).status===0){ process.exit(cp.spawnSync('lefthook',['install'],{stdio:'inherit',shell:true}).status ?? 1); }\""
   },
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",
