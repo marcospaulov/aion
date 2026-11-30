@@ -38,10 +38,12 @@ For the actionable MVP scope and incremental implementation steps, see [MVP Defi
 
 ## Phase 4 — Learning Materials
 
-- [ ] Implement Markdown materials
-- [ ] Implement YouTube video materials
-- [ ] Build lesson material navigation
-- [ ] Add student access to assigned materials
+> **Status:** Complete (Milestone 5 implemented on `feature/phase-4-learning-materials`; SQL migration `0002_dashing_risque.sql` ready to apply via `pnpm db:migrate`).
+
+- [x] Implement Markdown materials
+- [x] Implement YouTube video materials
+- [x] Build lesson material navigation
+- [x] Add student access to assigned materials
 
 ## Phase 5 — Academic Records
 
