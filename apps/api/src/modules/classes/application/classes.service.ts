@@ -1,5 +1,9 @@
 import { Inject, Injectable } from '@nestjs/common';
-import type { ClassSummary } from '@repo/api';
+import type {
+  ClassEnrollmentItem,
+  ClassSummary,
+  ClassTeacherItem,
+} from '@repo/api';
 
 import {
   DomainValidationError,
@@ -7,13 +11,17 @@ import {
 } from '../../../shared/domain/domain-error';
 import type { TenantContext } from '../../../shared/tenancy/tenant-context';
 import { CoursesService } from '../../courses/courses.service';
+import { MembershipsService } from '../../memberships/application/memberships.service';
 import type {
+  ClassRosterMember,
   ClassWithCourse,
   CreateClassCommand,
   UpdateClassCommand,
 } from '../domain/class.entity';
 import {
   assertCanAccessClass,
+  assertCanManageClassEnrollments,
+  assertMembershipMatchesExpectedRole,
   normalizeOptionalText,
   normalizeRequiredText,
 } from '../domain/class.policies';
@@ -37,12 +45,27 @@ function toClassSummary(record: ClassWithCourse): ClassSummary {
   };
 }
 
+function toRosterItem(
+  record: ClassRosterMember,
+): ClassTeacherItem | ClassEnrollmentItem {
+  return {
+    id: record.id,
+    institutionId: record.institutionId,
+    classId: record.classId,
+    userId: record.userId,
+    email: record.email,
+    fullName: record.fullName,
+    createdAt: record.createdAt.toISOString(),
+  };
+}
+
 @Injectable()
 export class ClassesService {
   constructor(
     @Inject(CLASSES_REPOSITORY)
     private readonly classesRepository: ClassesRepositoryPort,
     private readonly coursesService: CoursesService,
+    private readonly membershipsService: MembershipsService,
   ) {}
 
   async list(
@@ -174,6 +197,111 @@ export class ClassesService {
     }
   }
 
+  async listTeachers(
+    tenant: TenantContext,
+    classId: string,
+  ): Promise<ClassTeacherItem[]> {
+    await this.requireClassInInstitution(tenant.institutionId, classId);
+    const rows = await this.classesRepository.listTeachers(
+      tenant.institutionId,
+      classId,
+    );
+    return rows.map(toRosterItem);
+  }
+
+  async assignTeacher(
+    tenant: TenantContext,
+    classId: string,
+    userId: string,
+  ): Promise<ClassTeacherItem> {
+    const normalizedUserId = normalizeRequiredText(userId, 'User ID');
+    await this.requireClassInInstitution(tenant.institutionId, classId);
+
+    const membership = await this.membershipsService.findByUserInInstitution(
+      tenant.institutionId,
+      normalizedUserId,
+    );
+    assertMembershipMatchesExpectedRole(membership, 'TEACHER');
+
+    const created = await this.classesRepository.assignTeacher({
+      institutionId: tenant.institutionId,
+      classId,
+      userId: normalizedUserId,
+    });
+    return toRosterItem(created);
+  }
+
+  async removeTeacher(
+    tenant: TenantContext,
+    classId: string,
+    userId: string,
+  ): Promise<void> {
+    await this.requireClassInInstitution(tenant.institutionId, classId);
+    const deleted = await this.classesRepository.removeTeacher(
+      tenant.institutionId,
+      classId,
+      userId,
+    );
+    if (!deleted) {
+      throw new EntityNotFoundError('Resource not found');
+    }
+  }
+
+  async listEnrollments(
+    tenant: TenantContext,
+    classId: string,
+  ): Promise<ClassEnrollmentItem[]> {
+    await this.requireClassInInstitution(tenant.institutionId, classId);
+    await this.assertActorCanManageLessonsOrEnrollments(tenant, classId);
+
+    const rows = await this.classesRepository.listEnrollments(
+      tenant.institutionId,
+      classId,
+    );
+    return rows.map(toRosterItem);
+  }
+
+  async enrollStudent(
+    tenant: TenantContext,
+    classId: string,
+    userId: string,
+  ): Promise<ClassEnrollmentItem> {
+    const normalizedUserId = normalizeRequiredText(userId, 'User ID');
+    await this.requireClassInInstitution(tenant.institutionId, classId);
+    await this.assertActorCanManageLessonsOrEnrollments(tenant, classId);
+
+    const membership = await this.membershipsService.findByUserInInstitution(
+      tenant.institutionId,
+      normalizedUserId,
+    );
+    assertMembershipMatchesExpectedRole(membership, 'STUDENT');
+
+    const created = await this.classesRepository.enrollStudent({
+      institutionId: tenant.institutionId,
+      classId,
+      userId: normalizedUserId,
+    });
+    return toRosterItem(created);
+  }
+
+  async removeEnrollment(
+    tenant: TenantContext,
+    classId: string,
+    userId: string,
+  ): Promise<void> {
+    await this.requireClassInInstitution(tenant.institutionId, classId);
+    await this.assertActorCanManageLessonsOrEnrollments(tenant, classId);
+
+    const deleted = await this.classesRepository.removeEnrollment(
+      tenant.institutionId,
+      classId,
+      userId,
+    );
+    if (!deleted) {
+      throw new EntityNotFoundError('Resource not found');
+    }
+  }
+
   async requireClassInInstitution(
     institutionId: string,
     classId: string,
@@ -214,6 +342,26 @@ export class ClassesService {
     ]);
 
     assertCanAccessClass(tenant.role, isTeacher, isStudent);
+  }
+
+  async assertActorCanManageLessonsOrEnrollments(
+    tenant: TenantContext,
+    classId: string,
+  ): Promise<void> {
+    if (tenant.role === 'MANAGER') {
+      return;
+    }
+
+    const isAssignedTeacher =
+      tenant.role === 'TEACHER'
+        ? await this.classesRepository.isTeacherAssigned(
+            tenant.institutionId,
+            classId,
+            tenant.userId,
+          )
+        : false;
+
+    assertCanManageClassEnrollments(tenant.role, isAssignedTeacher);
   }
 
   private async requireCourseInInstitution(

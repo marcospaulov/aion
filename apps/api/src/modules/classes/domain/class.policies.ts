@@ -4,7 +4,6 @@ import {
   DomainValidationError,
   ForbiddenAccessError,
 } from '../../../shared/domain/domain-error';
-import type { MembershipWithUser } from '../../memberships/domain/membership.entity';
 
 export function normalizeRequiredText(
   value: string,
@@ -60,7 +59,7 @@ export function assertCanManageClassEnrollments(
 }
 
 export function assertMembershipMatchesExpectedRole(
-  membership: MembershipWithUser | null,
+  membership: { role: InstitutionRole } | null,
   expectedRole: 'TEACHER' | 'STUDENT',
 ): void {
   if (!membership || membership.role !== expectedRole) {

@@ -1,4 +1,4 @@
-import type { ClassWithCourse } from './class.entity';
+import type { ClassRosterMember, ClassWithCourse } from './class.entity';
 
 export const CLASSES_REPOSITORY = Symbol('CLASSES_REPOSITORY');
 
@@ -45,6 +45,34 @@ export interface ClassesRepositoryPort {
     userId: string,
   ): Promise<boolean>;
   isStudentEnrolled(
+    institutionId: string,
+    classId: string,
+    userId: string,
+  ): Promise<boolean>;
+  listTeachers(
+    institutionId: string,
+    classId: string,
+  ): Promise<ClassRosterMember[]>;
+  assignTeacher(input: {
+    institutionId: string;
+    classId: string;
+    userId: string;
+  }): Promise<ClassRosterMember>;
+  removeTeacher(
+    institutionId: string,
+    classId: string,
+    userId: string,
+  ): Promise<boolean>;
+  listEnrollments(
+    institutionId: string,
+    classId: string,
+  ): Promise<ClassRosterMember[]>;
+  enrollStudent(input: {
+    institutionId: string;
+    classId: string;
+    userId: string;
+  }): Promise<ClassRosterMember>;
+  removeEnrollment(
     institutionId: string,
     classId: string,
     userId: string,

@@ -50,6 +50,17 @@ export class MembershipsService {
     return rows.map(toMemberItem);
   }
 
+  async findByUserInInstitution(
+    institutionId: string,
+    userId: string,
+  ): Promise<InstitutionMemberItem | null> {
+    const row = await this.membershipsRepository.findByUserInInstitution(
+      institutionId,
+      userId,
+    );
+    return row ? toMemberItem(row) : null;
+  }
+
   async add(
     tenant: TenantContext,
     command: CreateMembershipCommand,

@@ -2,14 +2,20 @@ import { Injectable } from '@nestjs/common';
 import { and, asc, eq } from 'drizzle-orm';
 
 import { DatabaseService } from '../../../shared/database/database.service';
+import { isPgUniqueViolation } from '../../../shared/database/pg-errors';
 import {
   classEnrollments,
   classes,
   classTeachers,
   courses,
+  users,
 } from '../../../shared/database/schema';
+import { ConflictError } from '../../../shared/domain/domain-error';
 import { andInstitutionScope } from '../../../shared/tenancy/tenant-scope';
-import type { ClassWithCourse } from '../domain/class.entity';
+import type {
+  ClassRosterMember,
+  ClassWithCourse,
+} from '../domain/class.entity';
 import type { ClassesRepositoryPort } from '../domain/classes.repository.port';
 
 const CLASS_WITH_COURSE_SELECT = {
@@ -273,5 +279,203 @@ export class DrizzleClassesRepository implements ClassesRepositoryPort {
       .limit(1);
 
     return Boolean(row);
+  }
+
+  async listTeachers(
+    institutionId: string,
+    classId: string,
+  ): Promise<ClassRosterMember[]> {
+    return this.databaseService.db
+      .select({
+        id: classTeachers.id,
+        institutionId: classTeachers.institutionId,
+        classId: classTeachers.classId,
+        userId: classTeachers.userId,
+        email: users.email,
+        fullName: users.fullName,
+        createdAt: classTeachers.createdAt,
+      })
+      .from(classTeachers)
+      .innerJoin(users, eq(classTeachers.userId, users.id))
+      .where(
+        andInstitutionScope(
+          classTeachers.institutionId,
+          institutionId,
+          eq(classTeachers.classId, classId),
+        ),
+      )
+      .orderBy(asc(users.fullName), asc(users.email));
+  }
+
+  async assignTeacher(input: {
+    institutionId: string;
+    classId: string;
+    userId: string;
+  }): Promise<ClassRosterMember> {
+    try {
+      const [inserted] = await this.databaseService.db
+        .insert(classTeachers)
+        .values({
+          institutionId: input.institutionId,
+          classId: input.classId,
+          userId: input.userId,
+        })
+        .returning({ id: classTeachers.id });
+
+      if (!inserted) {
+        throw new Error('Failed to assign teacher');
+      }
+
+      const [row] = await this.databaseService.db
+        .select({
+          id: classTeachers.id,
+          institutionId: classTeachers.institutionId,
+          classId: classTeachers.classId,
+          userId: classTeachers.userId,
+          email: users.email,
+          fullName: users.fullName,
+          createdAt: classTeachers.createdAt,
+        })
+        .from(classTeachers)
+        .innerJoin(users, eq(classTeachers.userId, users.id))
+        .where(
+          andInstitutionScope(
+            classTeachers.institutionId,
+            input.institutionId,
+            eq(classTeachers.id, inserted.id),
+          ),
+        )
+        .limit(1);
+
+      if (!row) {
+        throw new Error('Assigned teacher could not be loaded');
+      }
+
+      return row;
+    } catch (error) {
+      if (isPgUniqueViolation(error)) {
+        throw new ConflictError('Teacher is already assigned to this class');
+      }
+      throw error;
+    }
+  }
+
+  async removeTeacher(
+    institutionId: string,
+    classId: string,
+    userId: string,
+  ): Promise<boolean> {
+    const deleted = await this.databaseService.db
+      .delete(classTeachers)
+      .where(
+        andInstitutionScope(
+          classTeachers.institutionId,
+          institutionId,
+          eq(classTeachers.classId, classId),
+          eq(classTeachers.userId, userId),
+        ),
+      )
+      .returning({ id: classTeachers.id });
+
+    return deleted.length > 0;
+  }
+
+  async listEnrollments(
+    institutionId: string,
+    classId: string,
+  ): Promise<ClassRosterMember[]> {
+    return this.databaseService.db
+      .select({
+        id: classEnrollments.id,
+        institutionId: classEnrollments.institutionId,
+        classId: classEnrollments.classId,
+        userId: classEnrollments.userId,
+        email: users.email,
+        fullName: users.fullName,
+        createdAt: classEnrollments.createdAt,
+      })
+      .from(classEnrollments)
+      .innerJoin(users, eq(classEnrollments.userId, users.id))
+      .where(
+        andInstitutionScope(
+          classEnrollments.institutionId,
+          institutionId,
+          eq(classEnrollments.classId, classId),
+        ),
+      )
+      .orderBy(asc(users.fullName), asc(users.email));
+  }
+
+  async enrollStudent(input: {
+    institutionId: string;
+    classId: string;
+    userId: string;
+  }): Promise<ClassRosterMember> {
+    try {
+      const [inserted] = await this.databaseService.db
+        .insert(classEnrollments)
+        .values({
+          institutionId: input.institutionId,
+          classId: input.classId,
+          userId: input.userId,
+        })
+        .returning({ id: classEnrollments.id });
+
+      if (!inserted) {
+        throw new Error('Failed to enroll student');
+      }
+
+      const [row] = await this.databaseService.db
+        .select({
+          id: classEnrollments.id,
+          institutionId: classEnrollments.institutionId,
+          classId: classEnrollments.classId,
+          userId: classEnrollments.userId,
+          email: users.email,
+          fullName: users.fullName,
+          createdAt: classEnrollments.createdAt,
+        })
+        .from(classEnrollments)
+        .innerJoin(users, eq(classEnrollments.userId, users.id))
+        .where(
+          andInstitutionScope(
+            classEnrollments.institutionId,
+            input.institutionId,
+            eq(classEnrollments.id, inserted.id),
+          ),
+        )
+        .limit(1);
+
+      if (!row) {
+        throw new Error('Enrolled student could not be loaded');
+      }
+
+      return row;
+    } catch (error) {
+      if (isPgUniqueViolation(error)) {
+        throw new ConflictError('Student is already enrolled in this class');
+      }
+      throw error;
+    }
+  }
+
+  async removeEnrollment(
+    institutionId: string,
+    classId: string,
+    userId: string,
+  ): Promise<boolean> {
+    const deleted = await this.databaseService.db
+      .delete(classEnrollments)
+      .where(
+        andInstitutionScope(
+          classEnrollments.institutionId,
+          institutionId,
+          eq(classEnrollments.classId, classId),
+          eq(classEnrollments.userId, userId),
+        ),
+      )
+      .returning({ id: classEnrollments.id });
+
+    return deleted.length > 0;
   }
 }
