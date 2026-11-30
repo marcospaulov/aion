@@ -1,11 +1,24 @@
 import { Module } from '@nestjs/common';
 
+import { InstitutionsModule } from './modules/institutions/institutions.module';
+import { MembershipsModule } from './modules/memberships/memberships.module';
+import { UsersModule } from './modules/users/users.module';
+import { AuthModule } from './shared/auth/auth.module';
 import { AppConfigModule } from './shared/config/config.module';
 import { DatabaseModule } from './shared/database/database.module';
 import { HealthController } from './shared/http/health.controller';
+import { TenancyModule } from './shared/tenancy/tenancy.module';
 
 @Module({
-  imports: [AppConfigModule, DatabaseModule],
+  imports: [
+    AppConfigModule,
+    DatabaseModule,
+    AuthModule,
+    UsersModule,
+    TenancyModule,
+    InstitutionsModule,
+    MembershipsModule,
+  ],
   controllers: [HealthController],
   providers: [],
 })
