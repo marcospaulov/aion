@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common';
 
+import { ClassesModule } from './modules/classes/classes.module';
 import { CoursesModule } from './modules/courses/courses.module';
 import { InstitutionsModule } from './modules/institutions/institutions.module';
 import { MembershipsModule } from './modules/memberships/memberships.module';
@@ -20,6 +21,7 @@ import { TenancyModule } from './shared/tenancy/tenancy.module';
     InstitutionsModule,
     MembershipsModule,
     CoursesModule,
+    ClassesModule,
   ],
   controllers: [HealthController],
   providers: [],
