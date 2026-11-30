@@ -80,3 +80,108 @@ export interface CreateMembershipInput {
 export interface UpdateMembershipRoleInput {
   role: InstitutionRole;
 }
+
+export interface CourseSummary {
+  id: string;
+  institutionId: string;
+  title: string;
+  code: string | null;
+  description: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface CreateCourseInput {
+  title: string;
+  code?: string;
+  description?: string;
+}
+
+export interface UpdateCourseInput {
+  title?: string;
+  code?: string | null;
+  description?: string | null;
+}
+
+export interface ClassSummary {
+  id: string;
+  institutionId: string;
+  courseId: string;
+  courseTitle: string;
+  courseCode: string | null;
+  name: string;
+  term: string | null;
+  description: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface CreateClassInput {
+  courseId: string;
+  name: string;
+  term?: string;
+  description?: string;
+}
+
+export interface UpdateClassInput {
+  courseId?: string;
+  name?: string;
+  term?: string | null;
+  description?: string | null;
+}
+
+export interface ClassTeacherItem {
+  id: string;
+  institutionId: string;
+  classId: string;
+  userId: string;
+  email: string;
+  fullName: string;
+  createdAt: string;
+}
+
+export interface ClassEnrollmentItem {
+  id: string;
+  institutionId: string;
+  classId: string;
+  userId: string;
+  email: string;
+  fullName: string;
+  createdAt: string;
+}
+
+export interface AssignClassTeacherInput {
+  userId: string;
+}
+
+export interface EnrollClassStudentInput {
+  userId: string;
+}
+
+export interface LessonSummary {
+  id: string;
+  institutionId: string;
+  classId: string;
+  title: string;
+  summary: string | null;
+  position: number;
+  isPublished: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface CreateLessonInput {
+  title: string;
+  summary?: string;
+  isPublished?: boolean;
+}
+
+export interface UpdateLessonInput {
+  title?: string;
+  summary?: string | null;
+  isPublished?: boolean;
+}
+
+export interface ReorderLessonsInput {
+  lessonIds: string[];
+}
