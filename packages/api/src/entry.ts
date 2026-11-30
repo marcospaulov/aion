@@ -6,6 +6,25 @@ export const MATERIAL_TYPES = ['MARKDOWN', 'YOUTUBE', 'EXTERNAL_LINK'] as const;
 
 export type MaterialType = (typeof MATERIAL_TYPES)[number];
 
+export const ASSESSMENT_TYPES = [
+  'EXAM',
+  'ASSIGNMENT',
+  'QUIZ',
+  'PROJECT',
+  'PARTICIPATION',
+] as const;
+
+export type AssessmentType = (typeof ASSESSMENT_TYPES)[number];
+
+export const ATTENDANCE_STATUSES = [
+  'PRESENT',
+  'ABSENT',
+  'LATE',
+  'EXCUSED',
+] as const;
+
+export type AttendanceStatus = (typeof ATTENDANCE_STATUSES)[number];
+
 export interface HealthResponse {
   status: 'ok';
   service: 'aion-api';
@@ -218,4 +237,158 @@ export interface UpdateMaterialInput {
 
 export interface ReorderMaterialsInput {
   materialIds: string[];
+}
+
+export interface AssessmentSummary {
+  id: string;
+  institutionId: string;
+  classId: string;
+  title: string;
+  type: AssessmentType;
+  description: string | null;
+  maxScore: number;
+  weight: number;
+  dueDate: string | null;
+  isPublished: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface CreateAssessmentInput {
+  title: string;
+  type: AssessmentType;
+  description?: string;
+  maxScore: number;
+  weight?: number;
+  dueDate?: string;
+  isPublished?: boolean;
+}
+
+export interface UpdateAssessmentInput {
+  title?: string;
+  type?: AssessmentType;
+  description?: string | null;
+  maxScore?: number;
+  weight?: number;
+  dueDate?: string | null;
+  isPublished?: boolean;
+}
+
+export interface GradeRecordSummary {
+  id: string;
+  institutionId: string;
+  assessmentId: string;
+  studentUserId: string;
+  studentFullName: string;
+  studentEmail: string;
+  score: number;
+  feedback: string | null;
+  gradedByUserId: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface UpsertGradeInput {
+  studentUserId: string;
+  score: number;
+  feedback?: string | null;
+}
+
+export interface BulkUpsertGradesInput {
+  grades: UpsertGradeInput[];
+}
+
+export interface StudentGradeEntry {
+  assessmentId: string;
+  assessmentTitle: string;
+  assessmentType: AssessmentType;
+  maxScore: number;
+  weight: number;
+  dueDate: string | null;
+  score: number | null;
+  percentage: number | null;
+  feedback: string | null;
+  gradedAt: string | null;
+}
+
+export interface StudentClassGradesSummary {
+  classId: string;
+  studentUserId: string;
+  weightedAveragePercentage: number | null;
+  gradedCount: number;
+  totalAssessments: number;
+  entries: StudentGradeEntry[];
+}
+
+export interface AttendanceSessionSummary {
+  id: string;
+  institutionId: string;
+  classId: string;
+  lessonId: string | null;
+  title: string;
+  sessionDate: string;
+  notes: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface CreateAttendanceSessionInput {
+  title: string;
+  sessionDate: string;
+  lessonId?: string;
+  notes?: string;
+}
+
+export interface UpdateAttendanceSessionInput {
+  title?: string;
+  sessionDate?: string;
+  lessonId?: string | null;
+  notes?: string | null;
+}
+
+export interface AttendanceRecordSummary {
+  id: string;
+  institutionId: string;
+  sessionId: string;
+  studentUserId: string;
+  studentFullName: string;
+  studentEmail: string;
+  status: AttendanceStatus;
+  notes: string | null;
+  recordedByUserId: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface UpsertAttendanceRecordInput {
+  studentUserId: string;
+  status: AttendanceStatus;
+  notes?: string | null;
+}
+
+export interface BulkUpsertAttendanceInput {
+  records: UpsertAttendanceRecordInput[];
+}
+
+export interface StudentAttendanceEntry {
+  sessionId: string;
+  sessionTitle: string;
+  sessionDate: string;
+  lessonId: string | null;
+  status: AttendanceStatus | null;
+  notes: string | null;
+  recordedAt: string | null;
+}
+
+export interface StudentClassAttendanceSummary {
+  classId: string;
+  studentUserId: string;
+  totalSessions: number;
+  presentCount: number;
+  lateCount: number;
+  excusedCount: number;
+  absentCount: number;
+  unrecordedCount: number;
+  attendanceRatePercentage: number | null;
+  entries: StudentAttendanceEntry[];
 }

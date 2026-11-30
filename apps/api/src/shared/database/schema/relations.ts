@@ -1,9 +1,13 @@
 import { relations } from 'drizzle-orm';
 
+import { assessments } from './assessments';
+import { attendanceRecords } from './attendance-records';
+import { attendanceSessions } from './attendance-sessions';
 import { classEnrollments } from './class-enrollments';
 import { classTeachers } from './class-teachers';
 import { classes } from './classes';
 import { courses } from './courses';
+import { grades } from './grades';
 import { institutionMemberships } from './institution-memberships';
 import { institutions } from './institutions';
 import { lessons } from './lessons';
@@ -18,12 +22,24 @@ export const institutionsRelations = relations(institutions, ({ many }) => ({
   classEnrollments: many(classEnrollments),
   lessons: many(lessons),
   materials: many(materials),
+  assessments: many(assessments),
+  grades: many(grades),
+  attendanceSessions: many(attendanceSessions),
+  attendanceRecords: many(attendanceRecords),
 }));
 
 export const usersRelations = relations(users, ({ many }) => ({
   memberships: many(institutionMemberships),
   teachingAssignments: many(classTeachers),
   enrollments: many(classEnrollments),
+  grades: many(grades, { relationName: 'student_grades' }),
+  gradedRecords: many(grades, { relationName: 'graded_by_user' }),
+  attendanceRecords: many(attendanceRecords, {
+    relationName: 'student_attendance',
+  }),
+  recordedAttendance: many(attendanceRecords, {
+    relationName: 'recorded_by_user',
+  }),
 }));
 
 export const institutionMembershipsRelations = relations(
@@ -60,6 +76,8 @@ export const classesRelations = relations(classes, ({ one, many }) => ({
   teachers: many(classTeachers),
   enrollments: many(classEnrollments),
   lessons: many(lessons),
+  assessments: many(assessments),
+  attendanceSessions: many(attendanceSessions),
 }));
 
 export const classTeachersRelations = relations(classTeachers, ({ one }) => ({
@@ -105,6 +123,7 @@ export const lessonsRelations = relations(lessons, ({ one, many }) => ({
     references: [classes.id],
   }),
   materials: many(materials),
+  attendanceSessions: many(attendanceSessions),
 }));
 
 export const materialsRelations = relations(materials, ({ one }) => ({
@@ -117,3 +136,79 @@ export const materialsRelations = relations(materials, ({ one }) => ({
     references: [lessons.id],
   }),
 }));
+
+export const assessmentsRelations = relations(assessments, ({ one, many }) => ({
+  institution: one(institutions, {
+    fields: [assessments.institutionId],
+    references: [institutions.id],
+  }),
+  classItem: one(classes, {
+    fields: [assessments.classId],
+    references: [classes.id],
+  }),
+  grades: many(grades),
+}));
+
+export const gradesRelations = relations(grades, ({ one }) => ({
+  institution: one(institutions, {
+    fields: [grades.institutionId],
+    references: [institutions.id],
+  }),
+  assessment: one(assessments, {
+    fields: [grades.assessmentId],
+    references: [assessments.id],
+  }),
+  student: one(users, {
+    fields: [grades.studentUserId],
+    references: [users.id],
+    relationName: 'student_grades',
+  }),
+  gradedBy: one(users, {
+    fields: [grades.gradedByUserId],
+    references: [users.id],
+    relationName: 'graded_by_user',
+  }),
+}));
+
+export const attendanceSessionsRelations = relations(
+  attendanceSessions,
+  ({ one, many }) => ({
+    institution: one(institutions, {
+      fields: [attendanceSessions.institutionId],
+      references: [institutions.id],
+    }),
+    classItem: one(classes, {
+      fields: [attendanceSessions.classId],
+      references: [classes.id],
+    }),
+    lesson: one(lessons, {
+      fields: [attendanceSessions.lessonId],
+      references: [lessons.id],
+    }),
+    records: many(attendanceRecords),
+  }),
+);
+
+export const attendanceRecordsRelations = relations(
+  attendanceRecords,
+  ({ one }) => ({
+    institution: one(institutions, {
+      fields: [attendanceRecords.institutionId],
+      references: [institutions.id],
+    }),
+    session: one(attendanceSessions, {
+      fields: [attendanceRecords.sessionId],
+      references: [attendanceSessions.id],
+    }),
+    student: one(users, {
+      fields: [attendanceRecords.studentUserId],
+      references: [users.id],
+      relationName: 'student_attendance',
+    }),
+    recordedBy: one(users, {
+      fields: [attendanceRecords.recordedByUserId],
+      references: [users.id],
+      relationName: 'recorded_by_user',
+    }),
+  }),
+);
