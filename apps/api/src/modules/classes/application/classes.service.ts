@@ -364,6 +364,18 @@ export class ClassesService {
     assertCanManageClassEnrollments(tenant.role, isAssignedTeacher);
   }
 
+  async isStudentEnrolledInClass(
+    institutionId: string,
+    classId: string,
+    userId: string,
+  ): Promise<boolean> {
+    return this.classesRepository.isStudentEnrolled(
+      institutionId,
+      classId,
+      userId,
+    );
+  }
+
   private async requireCourseInInstitution(
     tenant: TenantContext,
     courseId: string,
