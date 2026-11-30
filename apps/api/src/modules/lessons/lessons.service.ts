@@ -62,6 +62,20 @@ export class LessonsService {
     return rows.map(toLessonSummary);
   }
 
+  async requireLessonInInstitution(
+    institutionId: string,
+    lessonId: string,
+  ): Promise<LessonRecord> {
+    const lesson = await this.lessonsRepository.findByIdInInstitution(
+      institutionId,
+      lessonId,
+    );
+    if (!lesson) {
+      throw new EntityNotFoundError('Resource not found');
+    }
+    return lesson;
+  }
+
   async findById(
     tenant: TenantContext,
     lessonId: string,

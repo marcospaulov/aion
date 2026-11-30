@@ -185,3 +185,37 @@ export interface UpdateLessonInput {
 export interface ReorderLessonsInput {
   lessonIds: string[];
 }
+
+export interface MaterialSummary {
+  id: string;
+  institutionId: string;
+  lessonId: string;
+  type: MaterialType;
+  title: string;
+  contentMarkdown: string | null;
+  externalUrl: string | null;
+  youtubeVideoId: string | null;
+  position: number;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface CreateMaterialInput {
+  type: MaterialType;
+  title: string;
+  contentMarkdown?: string;
+  externalUrl?: string;
+  youtubeUrl?: string;
+}
+
+export interface UpdateMaterialInput {
+  type?: MaterialType;
+  title?: string;
+  contentMarkdown?: string | null;
+  externalUrl?: string | null;
+  youtubeUrl?: string | null;
+}
+
+export interface ReorderMaterialsInput {
+  materialIds: string[];
+}
