@@ -42,9 +42,7 @@ Teacher access should be based on explicit institution membership and class/cour
 
 ## Student
 
-Students can access the learning materials and academic resources assigned to them.
-
-Exact permissions for grades, attendance, and other student actions are **TBD**.
+Students can access the learning materials and academic resources assigned to them, and have read-only access to their own grades (for published assessments) and their own attendance records within enrolled classes. Students cannot read other students' grades or attendance records.
 
 ## Platform Administrator
 

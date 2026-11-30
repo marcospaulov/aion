@@ -44,15 +44,17 @@ Markdown can be stored as text in PostgreSQL. Structured content metadata may us
 
 ### Grade
 
-A student's academic result associated with an assessment or grading context.
+A student's academic result associated with a class assessment.
 
-**TBD:** Assessment entity, grading scales, weighting, and grade visibility.
+- **Assessments:** Belong to a `Class` within an `Institution`, with `type` (`EXAM`, `ASSIGNMENT`, `QUIZ`, `PROJECT`, `PARTICIPATION`), numeric `maxScore`, `weight` (default `1`), optional `dueDate`, and `isPublished` flag.
+- **Grade Records:** One record per `(assessment, student)` storing numeric `score` (`0`–`maxScore`), optional `feedback`, and `gradedByUserId`. Students have read-only visibility into their own grades for published assessments.
 
 ### Attendance
 
-A record of a student's attendance for a class session or lesson.
+A record of a student's attendance for a dated class session.
 
-**TBD:** Attendance statuses, session model, and editing rules.
+- **Attendance Sessions:** Standalone dated sessions (`sessionDate`, `title`, optional `lessonId`, optional `notes`) belonging to a `Class` within an `Institution`.
+- **Attendance Records:** One record per `(session, student)` storing `status` (`PRESENT`, `ABSENT`, `LATE`, `EXCUSED`), optional `notes`, and `recordedByUserId`. Students have read-only visibility into their own attendance history and summary rate.
 
 ## Conceptual Relationships
 

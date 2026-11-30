@@ -47,11 +47,13 @@ For the actionable MVP scope and incremental implementation steps, see [MVP Defi
 
 ## Phase 5 — Academic Records
 
-- [ ] Define assessment and grading rules
-- [ ] Implement grade records
-- [ ] Define attendance sessions and statuses
-- [ ] Implement attendance management
-- [ ] Confirm student visibility rules
+> **Status:** Complete (implemented on `feature/phase-5-academic-records`; SQL migration `0003_odd_gateway.sql` ready to apply via `pnpm db:migrate`).
+
+- [x] Define assessment and grading rules
+- [x] Implement grade records
+- [x] Define attendance sessions and statuses
+- [x] Implement attendance management
+- [x] Confirm student visibility rules
 
 ## Phase 6 — Quality and Deployment
 
@@ -65,8 +67,8 @@ For the actionable MVP scope and incremental implementation steps, see [MVP Defi
 
 - ~~Can one user belong to multiple institutions?~~ **Confirmed:** Yes — many-to-many via `institution_memberships` with unique `(institution_id, user_id)`.
 - ~~What is the precise distinction between Course and Class?~~ **Confirmed:** `Course` is the subject/curriculum blueprint (`title`, `code`, `description`); `Class` is a concrete cohort offering of a `Course` (`courseId`, `name`, `term`) where teachers are assigned, students are enrolled, and ordered lessons live.
-- Can students view their own grades and attendance?
-- What grading scales and assessment types are required?
-- What attendance statuses and session model are needed?
+- ~~Can students view their own grades and attendance?~~ **Confirmed:** Yes — students have read-only access to their own grades (for published assessments) and attendance records within enrolled classes (`GET /classes/:classId/grades/me` and `GET /classes/:classId/attendance/me`).
+- ~~What grading scales and assessment types are required?~~ **Confirmed:** Class assessments with numeric points (`0`–`maxScore`), optional weight (default `1`), and types (`EXAM`, `ASSIGNMENT`, `QUIZ`, `PROJECT`, `PARTICIPATION`), with one grade record per enrolled student per assessment and weighted average percentage calculation.
+- ~~What attendance statuses and session model are needed?~~ **Confirmed:** Standalone class attendance sessions (`sessionDate`, `title`, optional `lessonId`, optional `notes`) with statuses `PRESENT`, `ABSENT`, `LATE`, and `EXCUSED`.
 - What is the final API hosting strategy?
 - What are the final brand and design tokens?
