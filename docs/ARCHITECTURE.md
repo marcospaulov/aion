@@ -128,6 +128,8 @@ The API must verify the authenticated identity and resolve the relevant institut
 
 ## Deployment
 
-The frontend is planned for Vercel. The API may also be deployed to Vercel, subject to validation of NestJS runtime, database connection behavior, and deployment constraints.
+- **Frontend (`apps/web`):** Deployed on **Vercel** with branch-based staging (`develop`) and production (`main`) environments.
+- **API (`apps/api`):** Deployed as a persistent Node.js Docker container (`apps/api/Dockerfile`, `runner` target) on **Render** (`render.yaml`, portable to Railway/Fly.io) to avoid NestJS serverless cold starts and preserve stable `pg.Pool` connections against Neon's pooled PostgreSQL endpoint.
+- **Database & Migrations:** **Neon PostgreSQL** with isolated staging/production branches and Drizzle SQL migrations executed via `.github/workflows/staging-deploy.yml` or `pnpm db:migrate`.
 
-**TBD:** Final API hosting strategy and production environment configuration.
+See [DEPLOYMENT.md](DEPLOYMENT.md) for the hosting evaluation, environment variable checklist, staging setup, and operational runbooks.
