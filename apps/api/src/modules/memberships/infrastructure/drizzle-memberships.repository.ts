@@ -3,6 +3,7 @@ import type { InstitutionRole } from '@repo/api';
 import { asc, count, eq } from 'drizzle-orm';
 
 import { DatabaseService } from '../../../shared/database/database.service';
+import { isPgUniqueViolation } from '../../../shared/database/pg-errors';
 import { institutionMemberships, users } from '../../../shared/database/schema';
 import { ConflictError } from '../../../shared/domain/domain-error';
 import {
@@ -11,15 +12,6 @@ import {
 } from '../../../shared/tenancy/tenant-scope';
 import type { MembershipWithUser } from '../domain/membership.entity';
 import type { MembershipsRepositoryPort } from '../domain/memberships.repository.port';
-
-function isPgUniqueViolation(error: unknown): boolean {
-  return (
-    typeof error === 'object' &&
-    error !== null &&
-    'code' in error &&
-    (error as { code?: string }).code === '23505'
-  );
-}
 
 @Injectable()
 export class DrizzleMembershipsRepository implements MembershipsRepositoryPort {

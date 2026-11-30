@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { eq } from 'drizzle-orm';
 
 import { DatabaseService } from '../../shared/database/database.service';
+import { isPgUniqueViolation } from '../../shared/database/pg-errors';
 import {
   institutionMemberships,
   type InstitutionRecord,
@@ -23,15 +24,6 @@ export interface InstitutionsRepositoryPort {
     id: string,
     input: { name?: string; slug?: string },
   ): Promise<InstitutionRecord | null>;
-}
-
-function isPgUniqueViolation(error: unknown): boolean {
-  return (
-    typeof error === 'object' &&
-    error !== null &&
-    'code' in error &&
-    (error as { code?: string }).code === '23505'
-  );
 }
 
 @Injectable()

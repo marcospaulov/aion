@@ -4,6 +4,7 @@ import {
   ExceptionFilter,
   HttpException,
   HttpStatus,
+  Logger,
 } from '@nestjs/common';
 import type { ApiErrorResponse } from '@repo/api';
 import type { Request, Response } from 'express';
@@ -23,6 +24,8 @@ const DOMAIN_ERROR_STATUS_MAP: Record<
 
 @Catch()
 export class GlobalHttpExceptionFilter implements ExceptionFilter {
+  private readonly logger = new Logger(GlobalHttpExceptionFilter.name);
+
   catch(exception: unknown, host: ArgumentsHost): void {
     const ctx = host.switchToHttp();
     const response = ctx.getResponse<Response>();
@@ -80,6 +83,19 @@ export class GlobalHttpExceptionFilter implements ExceptionFilter {
       };
       response.status(statusCode).json(payload);
       return;
+    }
+
+    if (process.env.NODE_ENV !== 'test') {
+      const errorMessage =
+        exception instanceof Error ? exception.message : String(exception);
+      const cause =
+        exception instanceof Error && exception.cause instanceof Error
+          ? ` | cause: ${exception.cause.message}`
+          : '';
+      this.logger.error(
+        `Unhandled ${request.method ?? 'HTTP'} ${path}: ${errorMessage}${cause}`,
+        exception instanceof Error ? exception.stack : undefined,
+      );
     }
 
     const payload: ApiErrorResponse = {
