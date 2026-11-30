@@ -327,6 +327,16 @@ export function ClassDetailView({
                 Lessons view
               </Link>
             </Button>
+            <Button asChild variant="outline" size="sm">
+              <Link href={`/${institutionSlug}/classes/${classId}/grades`}>
+                Grades
+              </Link>
+            </Button>
+            <Button asChild variant="outline" size="sm">
+              <Link href={`/${institutionSlug}/classes/${classId}/attendance`}>
+                Attendance
+              </Link>
+            </Button>
           </div>
         }
       />
@@ -344,13 +354,27 @@ export function ClassDetailView({
         <EmptyState
           icon={<Users className="h-5 w-5" aria-hidden="true" />}
           title="Student enrollment active"
-          description="Open the class lessons view to follow the published curriculum."
+          description="Open the class lessons view to follow the published curriculum, or check your grades and attendance records."
           action={
-            <Button asChild>
-              <Link href={`/${institutionSlug}/classes/${classId}/lessons`}>
-                Open lessons
-              </Link>
-            </Button>
+            <div className="flex flex-wrap justify-center gap-2">
+              <Button asChild>
+                <Link href={`/${institutionSlug}/classes/${classId}/lessons`}>
+                  Open lessons
+                </Link>
+              </Button>
+              <Button asChild variant="outline">
+                <Link href={`/${institutionSlug}/classes/${classId}/grades`}>
+                  My grades
+                </Link>
+              </Button>
+              <Button asChild variant="outline">
+                <Link
+                  href={`/${institutionSlug}/classes/${classId}/attendance`}
+                >
+                  My attendance
+                </Link>
+              </Button>
+            </div>
           }
         />
       ) : (
